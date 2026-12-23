@@ -1,0 +1,98 @@
+# Onderweg – launcher voor je Junsun in de CX-5
+
+## Nieuw in versie 3.5
+- **Geen randjes meer:** lucht en landschap lopen door tot de rand van het scherm, ook in half scherm.
+- **De auto rijdt op een weg:** vooraan ligt een vage, licht golvende weglijn waar de auto op rijdt. Hij staat op de plek waar de wielen zouden zitten. De heuvels met de boompjes liggen er altijd achter en hoger.
+- **De koplampen:** het licht komt uit de koplamp en schijnt breed en schuin naar beneden op de weg.
+- **Grotere tekst** onder de klok, bij het symbool en bij het weer. In half scherm staat de maan iets lager.
+- **'s Avonds en 's nachts** loopt er een fijn, lavendelkleurig ultraviolet licht over de auto.
+
+Zet hem op GitHub als release **v3.5** met de APK erbij. De radio haalt hem dan zelf op.
+
+## Nieuw in versie 3.4: kerst
+- Van 24 tot en met 26 december vliegt de kerstman met zijn slee en vier rendieren door de lucht, met een glinsterend spoor erachter. De eerste keer is 1,5 tot 4 minuten na het opstarten, daarna om de 2 à 3 uur.
+- Deze versie is bedoeld om het bijwerken via GitHub te testen: zet eerst 3.3 met de USB-stick op de radio, en zet daarna 3.4 als release `v3.4` op GitHub.
+
+## Nieuw in versie 3.3: bijwerken via GitHub
+De app kijkt zelf op **github.com/daviddas9999yt-pixel/Onderweg** of er een nieuwere versie is. Dat doet hij 20 seconden na het opstarten en daarna elke 6 uur. Je kunt ook zelf kijken: tik op de klok, ga naar Instellingen en tik onder **Updates** op ZOEK.
+
+**Eenmalig:** zet versie 3.3 nog één keer op de oude manier (met de USB-stick) op de radio. Vanaf deze versie kan de app zichzelf bijwerken.
+
+**Zo zet je later een nieuwe versie online:**
+1. Bouw de APK in Android Studio, **altijd op dezelfde pc**. Elke versie moet met dezelfde sleutel gebouwd zijn, anders weigert de radio de update.
+2. Open je repository op github.com en klik rechts op **Releases**, dan op **Draft a new release**.
+3. Kies bij **Tag** een nieuw versienummer met een v ervoor, hoger dan het vorige. Bijvoorbeeld `v3.4`.
+4. Sleep `app-debug.apk` in het vak onderaan en klik op **Publish release**.
+5. De radio meldt "Nieuwe versie 3.4". Tik op **Installeren** en daarna op Installeren in het scherm van Android.
+
+De eerste keer vraagt Android of Onderweg apps mag installeren. Zet **Toestaan** aan, ga terug en tik nog een keer op Installeren.
+
+Let op: de repository is openbaar. Iedereen die hem vindt, kan de app downloaden. Zet er dus nooit wachtwoorden of API-sleutels in.
+
+## Nieuw in versie 3.2
+- **Tien nieuwe dieren:** een poes, een egel, een eekhoorn, een das, schapen, koeien, paarden, vlinders, eenden en zwanen. Elk dier komt alleen in zijn eigen seizoen en op zijn eigen tijd van de dag. De egel en de das komen in de schemering en 's nachts, de vlinders op zonnige lente- en zomerdagen. Ze komen willekeurig langs, net als de andere dieren.
+- **Grazende dieren schuiven met het land mee:** de schapen, koeien en paarden lopen bij het rijden aan de rand het beeld in en gaan voorbij, net als het hert.
+- **Het licht over de auto komt pas op gang vanaf zo'n 20 km/u.** Ga je langzamer of sta je stil, dan maakt de gloed die onderweg is zijn rondje af en loopt hij achter de auto weg. Er komt dan geen nieuwe meer, en niets knipt in één keer uit.
+
+## Nieuw in versie 3.1
+- **De zon loopt gelijk met de echte zon:** hij komt een kwartier voor zonsopkomst boven de heuvels en is precies bij zonsondergang weg. De auto kleurt in dat kwartier mee naar maanblauw.
+- **Bij regen blijft de zon fel schijnen.**
+- **Bergen, molens, vuurtorens, de bergketen en het hert schuiven met het landschap mee** als je rijdt: ze komen aan de rand binnen en gaan voorbij. Sta je stil, dan verschijnen ze rustig op hun plek.
+- **Meer dieren, los van de grote verrassingen:** willekeurig, gemiddeld zo'n eens per acht minuten. Nieuw: een haas, een buizerd, kraaien en een reiger.
+
+## Nieuw in versie 3.0: thema "Levende horizon"
+- Het startscherm uit het ontwerp "Onderweg levende horizon": heuvels, bomen, lucht, zon en maan die meebewegen met de tijd en je snelheid.
+- **Echte gegevens:** klok, datum, zonsopkomst en -ondergang voor jouw plek, GPS-snelheid, je rit, temperatuur en weer (helder, regen, sneeuw of mist), het symbool van de dag, matrixborden en meldingen.
+- **Heel of half scherm gaat vanzelf:** staat Waze ernaast, dan schakelt het scherm over op de smalle versie.
+- **Ongeveer één verrassing per kwartier:** de eerste na een paar minuten, daarna elke 12 tot 18 minuten (een berg, molen, vuurtoren, regenboog, ganzen, ballonnen, noorderlicht, een hert of vos, enzovoort). In een nacht met vallende sterren zie je er af en toe een.
+- **Knoppen:** YouTube, Verbruik, Auto, Alle apps, Waze (zet Waze ernaast) en Gemini. Lang drukken op een van de eerste vier = andere app kiezen.
+  Tik op de klok voor Instellingen, op het weer voor Buienradar, op het symbool voor de inspiratiepagina, op een melding voor de lijst met meldingen en op de auto voor de autostatus.
+- **Zuinig voor Waze:** hooguit 30 beelden per seconde, 24 naast Waze en 15 als je stilstaat. Het scherm tekent niets als het niet in beeld is.
+- **Wisselen van thema:** tik op de klok → Instellingen → **Thema** → *Levende horizon* of *Klassiek*.
+
+## Wat zit erin
+- **Gesplitst scherm:** als de radio opstart (of je op de thuisknop drukt), opent je paneel en zet de app Waze ernaast.
+- **Paneel:** klok, datum, temperatuur (Open-Meteo, gratis), de oranje auto, je snelheid via GPS, gemiddelde snelheid en de rit.
+- **Knoppen:** YouTube (in Firefox), Verbruik (Fuelio), Auto (autostatus) en Alle apps.
+  **Lang indrukken** op een knop = een andere app eraan koppelen. Met "STANDAARD" zet je hem terug.
+- **Tik op de oranje auto:** het autostatus-scherm. Deuren, lichten, motor en accu komen later via CAN-bus/OBD, nu staat daar een streepje.
+
+## Bouwen in Android Studio
+1. Pak de zip uit en kies in Android Studio **File → Open** → de map `OnderwegLauncher`.
+2. Wacht tot de **Gradle sync** klaar is. De eerste keer downloadt hij een paar dingen. Vraagt hij om iets bij te werken of te installeren (SDK 35, Gradle), klik dan op OK.
+3. **Build → Build App Bundle(s) / APK(s) → Build APK(s).**
+4. Klik in het meldingetje rechtsonder op **locate**. Daar staat `app-debug.apk`.
+
+## Installeren op de radio
+1. Zet `app-debug.apk` op een USB-stick en steek die in de radio (of download hem via Google Drive in Firefox).
+2. Open het bestand met de bestandsbeheerder van de radio en sta **installeren uit onbekende bron** toe.
+3. Open **Onderweg** één keer via het app-overzicht en geef toestemming voor **locatie** (nodig voor snelheid en weer).
+4. Druk op de thuisknop. Android vraagt welke app het startscherm moet zijn: kies **Onderweg → Altijd**.
+   Vraagt hij niets? Ga dan naar Instellingen → Apps → Standaard-apps → Startscherm-app (bij Junsun soms onder "Launcher").
+   Nova blijft gewoon staan; terugwisselen kan altijd.
+
+## Goed om te weten
+- **Kant van Waze:** Android kiest zelf aan welke kant Waze komt. Staat Waze rechts? Sleep dan het balkje in het midden of wissel de helften. Op veel radio's onthoudt hij dat.
+- **Lettertype:** het thema Levende horizon gebruikt Manrope uit het ontwerp (zit in de app, SIL Open Font License). Het klassieke thema gebruikt het standaard lettertype van Android.
+- **Verbruik:** Fuelio deelt zijn cijfers niet met andere apps. Daarom staat er "gem. snelheid" in het paneel. Met een OBD-stekkertje kunnen we later echt verbruik tonen.
+
+## GitHub bouwt de app voor je (GitHub Actions)
+
+Hiervoor heb je Android Studio niet meer nodig.
+
+**Eenmalig instellen**
+1. **De code op GitHub zetten.** Open je repository en klik op **Add file → Upload files**. Sleep de *inhoud* van de map `OnderwegLauncher` erin: de mappen `app`, `gradle` en `.github` en de losse bestanden. Klik op **Commit changes**.
+   Tip: de map `.github` is in Windows soms verborgen. Zet in Verkenner bij Beeld → Weergeven **Verborgen items** aan.
+2. **De sleutel van je pc als geheim opslaan.** Dan accepteert de radio de updates die GitHub bouwt.
+   - Open PowerShell op je pc en plak dit:
+     `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\.android\debug.keystore")) | Set-Clipboard`
+     De sleutel staat nu als tekst op je klembord.
+   - Ga in je repository naar **Settings → Secrets and variables → Actions → New repository secret**.
+   - Name: `DEBUG_KEYSTORE`. Secret: plak (Ctrl+V). Klik op **Add secret**.
+
+**Een nieuwe versie bouwen**
+1. Ga in je repository naar het tabblad **Actions**, kies **Bouw Onderweg** en klik op **Run workflow**.
+2. Vul het nieuwe versienummer in (bijvoorbeeld `3.6`) en klik op de groene **Run workflow**.
+3. Na een paar minuten staat er een nieuwe release met de APK. De radio haalt hem vanzelf op.
+
+Krijg je een nieuwe zip van Claude, upload dan de gewijzigde bestanden opnieuw (punt 1) en start daarna **Run workflow**.

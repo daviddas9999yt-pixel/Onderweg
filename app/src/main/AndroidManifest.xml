@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Alleen voor de diagnosepagina: zien welke auto-apps er op de radio staan -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Nodig om de lijst met apps te tonen en apps te openen (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <package android:name="com.waze" />
+        <package android:name="org.mozilla.firefox" />
+        <package android:name="com.kajda.fuelio" />
+        <package android:name="com.google.android.apps.bard" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Onderweg"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Onderweg">
+
+        <!-- Het startscherm (Home). Start meteen het paneel + Waze in gesplitst scherm. -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true"
+            android:taskAffinity="nl.onderweg.launcher.home"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:theme="@style/Theme.Onderweg.Invisible">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Ontvangt snelkoppelingen die apps op het startscherm willen zetten -->
+        <activity
+            android:name=".PinShortcutActivity"
+            android:exported="true"
+            android:taskAffinity="nl.onderweg.launcher.home"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Onderweg.Invisible">
+            <intent-filter>
+                <action android:name="android.content.pm.action.CONFIRM_PIN_SHORTCUT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Het paneel. Dit is de helft naast Waze. -->
+        <activity
+            android:name=".PanelActivity"
+            android:exported="true"
+            android:taskAffinity="nl.onderweg.launcher.paneel"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Zet het scherm zelf in tweeën (Waze links, Onderweg of Gemini rechts). Eén keer aanzetten via Toegankelijkheid. -->
+        <service
+            android:name=".SplitService"
+            android:label="@string/split_service_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/split_service" />
+        </service>
+        <receiver android:name=".UpdateResultReceiver" android:exported="false" />
+    </application>
+</manifest>
