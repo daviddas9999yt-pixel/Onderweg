@@ -1,5 +1,25 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 3.9
+- Onder de zontijden: hoeveel minuten licht er sinds gisteren bij is gekomen (of af).
+- "In de natuur": elke twee weken een regel over wat er nu buiten gebeurt.
+- Verkeersmelding neemt tijdelijk de plek van de natuurregel in.
+- Koplampen: witter, feller en breder naar beneden.
+- De maan schijnt altijd op volle sterkte, ook bij regen.
+
+## Nieuw in versie 3.8
+- De maan schijnt altijd vol, ook bij regen of mist. De zon was al fel bij regen.
+
+## Nieuw in versie 3.7
+- GitHub bouwt de app nu altijd met dezelfde vaste sleutel. Klopt de sleutel niet, dan stopt het bouwen met een foutmelding in plaats van een app met een andere sleutel te maken.
+- Eenmalig: verwijder Onderweg op de radio en installeer 3.7 via Firefox (zoals bij 3.5). Daarna gaan alle updates vanzelf.
+
+## Nieuw in versie 3.6
+- 's Nachts is de auto helder ijsblauw, ook bij stilstand. De overgang na zonsondergang loopt via blauw, zonder roze tussenstuk.
+- Bewegingskleur 's nachts: een diepe kobaltblauwe gloed die alleen tijdens het rijden over de auto glijdt.
+- De ondergrond golft weer natuurlijk onder de wielen, met hogere heuvels erachter.
+- Twee nieuwe verrassingen. Kijk zelf maar.
+
 ## Nieuw in versie 3.5
 - **Geen randjes meer:** lucht en landschap lopen door tot de rand van het scherm, ook in half scherm.
 - **De auto rijdt op een weg:** vooraan ligt een vage, licht golvende weglijn waar de auto op rijdt. Hij staat op de plek waar de wielen zouden zitten. De heuvels met de boompjes liggen er altijd achter en hoger.
