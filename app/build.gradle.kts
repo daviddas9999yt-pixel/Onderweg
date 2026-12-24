@@ -13,11 +13,25 @@ android {
         minSdk = 26
         targetSdk = 35
         // Bij bouwen op GitHub komt het versienummer uit "Run workflow" (bijv. 3.6)
-        versionCode = (System.getenv("VERSION_CODE") ?: "35").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "3.5"
+        versionCode = (System.getenv("VERSION_CODE") ?: "39").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "3.9"
+    }
+
+    // Vaste sleutel bij bouwen op GitHub, zodat elke versie dezelfde handtekening heeft
+    val vasteSleutel = System.getenv("ONDERWEG_KEYSTORE")
+    signingConfigs {
+        if (vasteSleutel != null) create("onderweg") {
+            storeFile = file(vasteSleutel)
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
+        debug {
+            if (vasteSleutel != null) signingConfig = signingConfigs.getByName("onderweg")
+        }
         release {
             isMinifyEnabled = false
         }

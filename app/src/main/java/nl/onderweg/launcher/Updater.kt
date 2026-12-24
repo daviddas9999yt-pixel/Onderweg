@@ -136,7 +136,7 @@ class UpdateResultReceiver : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> Unit // de app start opnieuw met de nieuwe versie
             PackageInstaller.STATUS_FAILURE_CONFLICT, PackageInstaller.STATUS_FAILURE_INCOMPATIBLE ->
-                Toast.makeText(ctx, "Update geweigerd: de nieuwe versie is met een andere sleutel gebouwd. Bouw hem op dezelfde pc als de vorige.", Toast.LENGTH_LONG).show()
+                Toast.makeText(ctx, "Update geweigerd: de nieuwe versie heeft een andere sleutel. Verwijder Onderweg één keer en installeer de nieuwe versie via Firefox.", Toast.LENGTH_LONG).show()
             else -> Toast.makeText(ctx, "Update mislukt: " + (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "onbekende fout"), Toast.LENGTH_LONG).show()
         }
     }

@@ -306,6 +306,9 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) 
         val (rise, set) = sunTimes(lat, lon, today) ?: (8 * 60 + 45 to 16 * 60 + 30)
         val o = org.json.JSONObject()
         o.put("rise", rise / 60.0); o.put("set", set / 60.0)
+        // Daglicht: hoe lang het vandaag licht is, en hoeveel langer dan gisteren
+        o.put("daglen", set - rise)
+        sunTimes(lat, lon, today.minusDays(1))?.let { (yr, ys) -> o.put("dagdiff", (set - rise) - (ys - yr)) }
         o.put("v", trip.speedKmh)
         o.put("avg", avg ?: org.json.JSONObject.NULL)
         o.put("km", String.format(nl, "%.1f", km)); o.put("unit", tripUnit)

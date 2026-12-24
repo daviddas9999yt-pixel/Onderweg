@@ -1,11 +1,12 @@
 # Bouwt Onderweg op GitHub en zet de APK als release online.
+# Gebruik: tabblad Actions → "Bouw Onderweg" → Run workflow → vul het versienummer in (bijv. 3.6).
 name: Bouw Onderweg
 
 on:
   workflow_dispatch:
     inputs:
       versie:
-        description: "Versienummer, bijvoorbeeld 3.7"
+        description: "Versienummer, bijvoorbeeld 3.6"
         required: true
 
 permissions:

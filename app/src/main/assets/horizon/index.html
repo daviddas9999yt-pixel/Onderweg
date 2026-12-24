@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
 #car{position:absolute;inset:0;-webkit-mask:var(--car) center/contain no-repeat;mask:var(--car) center/contain no-repeat}
 #car i{position:absolute;inset:0}
 #beam{position:absolute;right:542px;top:49px;width:500px;height:234px}
-#lamp{position:absolute;left:52px;top:116px;width:46px;height:24px;transform:translate(-50%,-50%) rotate(-12deg);background:radial-gradient(ellipse,rgba(255,240,214,.95),rgba(255,236,203,.35) 45%,rgba(255,236,203,0) 72%)}
+#lamp{position:absolute;left:52px;top:116px;width:46px;height:24px;transform:translate(-50%,-50%) rotate(-12deg);background:radial-gradient(ellipse,rgba(255,255,255,.97),rgba(240,246,255,.4) 45%,rgba(240,246,255,0) 72%)}
 #warn{margin:0 auto;white-space:nowrap;gap:12px;padding:10px 18px;border-radius:12px;background:#1b1522e6;border:1px solid #ff5f4a59;font-size:16px;color:#ff5f4a;font-weight:600;letter-spacing:.1em}
 #warn svg{stroke:#ff5f4a}
 #warn.mild{border-color:#e0a86e59;color:var(--cu)}#warn.mild svg{stroke:var(--cu)}
@@ -36,6 +36,10 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
 .tiles div.down{background:#1c2a44}
 #kb{min-width:252px}#sign{margin-left:18px;width:64px;height:64px;flex:none;border-radius:50%;background:#05080e;border:3px solid #ff5f4a;display:grid;place-items:center;font-size:25px;font-weight:600}
 #sign.plain{border-color:#8fa0b8}
+#dagd{margin-top:4px;font-size:16px;color:#e3a46c}
+#natuur{margin-top:8px;font-size:18px;color:#d6dde8;max-width:440px;white-space:normal;line-height:1.3}
+.half #natuur{font-size:15px;max-width:330px}
+.half #dagd{font-size:15px}
 #sep{width:1px;height:104px;background:#2a3a55;margin:0 30px;flex:none}#rit{flex:1;display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
 .half #scr{width:635px;padding:22px 24px;overflow:hidden}.half #cv{width:635px}
 .half #clock{font-size:84px}.half #date{font-size:14px!important;letter-spacing:.12em!important}.half #under{max-width:300px;font-size:18px}
@@ -48,7 +52,7 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
 <div id="stage"><div id="scr">
 <canvas id="cv" aria-hidden="true"></canvas>
 <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:0 4px;height:176px;flex:none">
- <div data-tap="clock"><div id="clock"></div><div class="lbl" id="date" style="margin-top:8px;letter-spacing:.22em;color:#a6b2c6"></div><div id="under"></div></div>
+ <div data-tap="clock"><div id="clock"></div><div class="lbl" id="date" style="margin-top:8px;letter-spacing:.22em;color:#a6b2c6"></div><div id="under"></div><div id="dagd"></div></div>
  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
   <div data-tap="symbol" style="display:flex;flex-direction:column;align-items:center;gap:4px"><svg id="symg" aria-hidden="true" width="78" height="78" viewBox="0 0 24 24" style="stroke-width:.9"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="7" stroke-dasharray="1 2.2"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M4.9 4.9 6.3 6.3M17.7 17.7 19.1 19.1M4.9 19.1 6.3 17.7M17.7 6.3 19.1 4.9"/></svg><span id="sym" style="font-size:14px;letter-spacing:.18em;color:var(--cu);font-weight:600;max-width:190px;text-align:center;white-space:normal;line-height:1.3"></span></div>
   <div data-tap="weather" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
@@ -57,14 +61,14 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
   </div>
  </div></div>
 <div id="mid">
- <div id="wrap" data-tap="car"><svg id="beam" aria-hidden="true" viewBox="0 0 380 178" preserveAspectRatio="none" style="stroke:none"><defs><linearGradient id="bg" x1="1" x2="0"><stop stop-color="#ffeccb" stop-opacity=".6"/><stop offset=".5" stop-color="#ffeccb" stop-opacity=".16"/><stop offset=".92" stop-color="#ffeccb" stop-opacity="0"/></linearGradient></defs><path d="M380 47 0 58V152L380 56Z" fill="url(#bg)"/></svg>
+ <div id="wrap" data-tap="car"><svg id="beam" aria-hidden="true" viewBox="0 0 380 178" preserveAspectRatio="none" style="stroke:none"><defs><linearGradient id="bg" x1="1" x2="0"><stop stop-color="#ffffff" stop-opacity=".82"/><stop offset=".5" stop-color="#f3f7ff" stop-opacity=".26"/><stop offset=".92" stop-color="#f3f7ff" stop-opacity="0"/></linearGradient></defs><path d="M380 47 0 56V178L380 58Z" fill="url(#bg)"/></svg>
  <div id="car" role="img" aria-label="De auto als lijntekening"><i id="tint"></i><i id="flow"></i></div><div id="lamp"></div></div>
 </div>
 <div class="r" style="padding:0 4px;margin-top:10px">
  <div><div style="display:flex;align-items:flex-end" id="kb"><span id="kmh">0</span><span class="lbl" style="margin:0 0 14px 10px">km/u</span></div><div style="width:58px;height:2px;background:var(--cu);margin-top:10px"></div></div>
  <div id="sign" class="hide"></div>
  <div id="sep"></div>
- <div id="rit"><div><div class="lbl" style="font-size:12px">Gem. snelheid</div><div class="big"><span id="avg">–</span> <small>km/u</small></div></div>
+ <div id="rit"><div id="natbox"><div class="lbl" style="font-size:12px">In de natuur</div><div id="natuur"></div></div>
  <div class="r hide" id="warn" data-tap="warn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="stroke-width:2"><path d="M12 3 22 20H2Z"/><path d="M12 10V14M12 17V17.2"/></svg><span id="warnt"></span></div>
  <div><div class="lbl" style="font-size:12px">Rit</div><div class="big"><span id="tkm">0,0</span> <small id="tunit">km · 0 min</small></div></div></div>
 </div>
@@ -85,12 +89,12 @@ const bridge=window.Android||{tap(){},longTap(){}};
 const season=()=>{const m=new Date().getMonth();return m===11||m<2?'winter':m<5?'lente':m<8?'zomer':'herfst'};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),css=(a,o=1)=>`rgba(${a.map(Math.round).join()},${o})`,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const M={o:['#FF8A2A','#FF7424'],m:['#FFD23F','#FFAA2B'],a:['#FF4A1E','#F23E1A'],n:['#8FA9D6','#A9CCF5']};
+const M={o:['#FF8A2A','#FF7424'],m:['#FFD23F','#FFAA2B'],a:['#FF4A1E','#F23E1A'],n:['#8FA9D6','#7FB8FF']};
 let sun=hex(M.a[0]),tint=hex(M.a[1]),dist=0,phase=0,sweep=false,glow=0,breath=0,shoot=null,last=0,lastDraw=0,vs=0;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const stars=Array.from({length:230},()=>[rnd()*2000,rnd()*420,.5+rnd(),rnd()*6]),drops=Array.from({length:130},()=>[rnd()*W,rnd()*H,.5+rnd()*.5,rnd()*6]);
 let ground=null;
-const hill=(x,l)=>{const g=ground;if(g&&l===2)return g.y+2.6*Math.sin(x*.0047+1)+1.1*Math.sin(x*.0153+3);const y=hill0(x,l);return g?Math.min(y-(l===1?30:40),g.y-(l===1?26:40)):y};
+const hill=(x,l)=>{const g=ground;if(g&&l===2)return g.y+(hill0(x,2)-466)*1.4;const y=hill0(x,l);return g?Math.min(y-(l===1?30:40),g.y-(l===1?26:40)):y};
 const hill0=(x,l)=>l===0?388+26*Math.sin(x*.0043)+11*Math.sin(x*.0113+1):l===1?430+19*Math.sin(x*.0056+2)+7*Math.sin(x*.014):466+9*Math.sin(x*.0071+4)+4*Math.sin(x*.019);
 function land(l,off,fill,edge){c.beginPath();for(let x=-4;x<=W+4;x+=6){let y=hill(x+off,l);c.lineTo(x,y)}c.strokeStyle=edge;c.lineWidth=1.5;c.stroke();c.lineTo(W+4,H);c.lineTo(-4,H);c.fillStyle=fill;c.fill()}
 function tree(x,y,z,se,ink,leaf){c.strokeStyle=ink;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y+2);c.lineTo(x,y-32*z);
@@ -112,7 +116,7 @@ const K={
  haas:{ch:'near',d:16,ok:e=>e.night<.97},
  poes:{ch:'near',d:30,ok:e=>1},egel:{ch:'near',d:34,ok:e=>e.night>.3&&e.se!=='winter'},eekhoorn:{ch:'near',d:14,ok:e=>e.day>.5},das:{ch:'near',d:30,ok:e=>e.night>.6},
  schapen:{ch:'near',d:40,ok:e=>e.day>.5},koeien:{ch:'near',d:40,ok:e=>e.day>.5&&e.se!=='winter'},paard:{ch:'near',d:36,ok:e=>e.day>.4},vlinders:{ch:'near',d:24,ok:e=>e.day>.7&&(e.se==='lente'||e.se==='zomer')&&e.wx==='helder'},
- eenden:{ch:'sky',d:18,ok:e=>e.day>.3},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
+ eenden:{ch:'sky',d:18,ok:e=>e.day>.3},nazca:{ch:'veld',d:70,ok:e=>1},sterrenbeeld:{ch:'sky',d:45,ok:e=>e.night>.9&&e.wx==='helder'},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
 // Dieren komen los van de grote verrassingen langs, op willekeurige momenten
 const DIER=new Set(['ganzen','spreeuwen','zwaluwen','ooievaar','uil','vleermuizen','hert','vos','vuurvliegjes','haas','buizerd','kraaien','reiger','poes','egel','eekhoorn','das','schapen','koeien','paard','vlinders','eenden','zwanen']);
 const GRAAS=new Set(['hert','schapen','koeien','paard']);
@@ -120,7 +124,7 @@ function add(kind,real,dier){if(!last_)return false;
  if(!kind)for(let n=0;n<80&&!kind;n++){if(!bag.length)bag=Object.keys(K).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const i=bag.pop();if(DIER.has(i)===dier&&K[i].ok(last_)&&!E.some(e=>e.i===i))kind=i}
  if(!kind)return false;const q=K[kind];
  // Rij je, dan komt een berg, molen of vuurtoren aan de rand binnen en schuift hij met het landschap mee
- const mv=(q.ch==='land'||GRAAS.has(kind))&&vs>=15;
+ const mv=(q.ch==='land'||q.ch==='veld'||GRAAS.has(kind))&&vs>=15;
  E.push({i:kind,t0:real,end:real+(mv?8*60000:q.d*1000),u:Math.random()<.5?0:1,d0:dist,r:Math.random(),mv});return true}
 function tick(real){if(!last_)return;E=E.filter(e=>e.end>real&&!(e.mv&&e.px>W+300));
  const bigOn=E.some(e=>!DIER.has(e.i)),dierOn=E.some(e=>DIER.has(e.i));
@@ -132,6 +136,18 @@ function tick(real){if(!last_)return;E=E.filter(e=>e.end>real&&!(e.mv&&e.px>W+30
  // In een nacht met vallende sterren af en toe een vallende ster
  if(st.meteor&&last_.night>.9&&last_.wx==='helder'&&!calm.matches){if(!nextStar)nextStar=real+60000;else if(real>nextStar&&!shoot){shoot=real;nextStar=real+(3+Math.random()*4)*60000}}}
 const ease=x=>x*x*(3-2*x);
+// Lijnfiguren zoals in de woestijn van Peru: één doorlopende lijn, liggend op de heuvel
+const NAZCA=['M40 64 L78 62 C86 50 104 48 112 58 L150 20 L160 26 L124 62 L170 60 L126 74 L162 104 L150 108 L112 76 C104 86 88 86 80 76 Z M112 58 L20 66',
+ 'M80 100 C78 70 118 70 116 100 C116 118 82 118 80 100 M98 72 C88 72 86 56 98 54 C110 56 108 72 98 72 M82 88 L52 66 L46 74 M114 88 L144 66 L150 74 M88 114 L78 140 M108 114 L118 140 M116 104 C150 108 160 80 138 74 C120 70 118 94 136 92 C146 90 144 80 136 82',
+ 'M100 60 C120 60 120 84 100 84 C80 84 80 60 100 60 M100 60 C112 46 112 40 100 38 C88 40 88 46 100 60 M86 66 L60 46 L40 52 M86 72 L56 66 L36 78 M86 78 L58 86 L40 102 M88 82 L66 104 L56 124 M114 66 L140 46 L160 52 M114 72 L144 66 L164 78 M114 78 L142 86 L160 102 M112 82 L134 104 L144 124',
+ 'M20 62 C50 22 150 22 176 56 C156 82 64 92 20 62 Z M176 56 L198 34 L194 60 L200 82 Z M56 52 C60 50 62 54 58 56 M90 80 L80 96 L100 86',
+ 'M24 64 C34 54 46 56 52 62 C80 56 120 56 150 64 C170 70 186 74 200 70 M70 60 L56 40 L48 42 M72 64 L58 86 L50 84 M124 60 L138 40 L146 42 M122 66 L136 88 L144 86',
+ 'M70 24 L80 40 L120 40 L130 24 L130 80 C130 112 70 112 70 80 Z M90 54 C84 54 84 64 90 64 C96 64 96 54 90 54 M110 54 C104 54 104 64 110 64 C116 64 116 54 110 54 M100 66 L100 76 M86 90 L114 90'];
+// Sterrenbeelden die je hier ook echt ziet
+const STERREN=[{p:[[0,32],[40,24],[74,32],[102,46],[154,40],[164,76],[112,82]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+ {p:[[0,10],[36,46],[72,24],[108,56],[146,14]],l:[[0,1],[1,2],[2,3],[3,4]]},
+ {p:[[20,0],[84,8],[38,62],[52,65],[66,68],[24,124],[88,118]],l:[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]]},
+ {p:[[62,0],[62,52],[62,116],[10,40],[116,64]],l:[[0,1],[1,2],[3,1],[1,4]]}];
 // Lopende dieren: van de ene rand naar de andere. Grazers: staan op hun plek, of schuiven bij het rijden met het land mee.
 const walk=(e,v,sp)=>{const dir=e.u?-1:1,g=(v.real-e.t0)/1000,k=sp*(v.half?.75:1),X=(dir>0?-40+g*k:W+40-g*k)+(dist-e.d0)*.16;return[X,dir]};
 const graze=(e,v)=>{const x=(e.mv?-160:e.u?W-(v.half?150:300):v.half?20:60)+(dist-e.d0)*.16;e.px=x;return x};
@@ -243,8 +259,28 @@ const D={
   c.fillStyle='#fbfbf6';c.beginPath();c.ellipse(8,-26,4.500,5,.2,0,7);c.fill();c.fillStyle='rgb(222,48,42)';c.beginPath();c.moveTo(2,-33);c.quadraticCurveTo(6,-42,12,-40);c.lineTo(10,-33);c.fill();
   c.fillStyle='#fbfbf6';c.beginPath();c.arc(12,-40,2.200,0,7);c.fill();c.fillRect(1.500,-34.500,9.500,2.400);
   c.strokeStyle='rgb(222,48,42)';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(6,-20);c.lineTo(14,-15);c.stroke();c.restore()},
+ nazca(e,a,g,v){if(e.mv)a=1;const x=lx(e,v,v.half?90:230,v.half?520:1040),y=hill(x-dist*.07,1)+26,F=NAZCA[e.f??(e.f=Math.floor(e.r*NAZCA.length))],p=new Path2D(F),s=v.half?.9:1.2;
+  c.globalAlpha=a*cl(Math.max((v.half?60:300)-x,x-(v.half?560:980))/60+.0);c.translate(x,y);c.scale(s,s*.5);c.translate(-100,-60);c.lineCap=c.lineJoin='round';
+  const col=mix(mix([236,206,150],[176,196,240],v.night),[255,255,255],.15);c.strokeStyle=css(col,.18);c.lineWidth=6;c.stroke(p);c.strokeStyle=css(col,.8);c.lineWidth=1.6;c.stroke(p)},
+ sterrenbeeld(e,a,g,v){const B=STERREN[e.f??(e.f=Math.floor(e.r*STERREN.length))],ox=W*(v.half?.3:.3+.3*e.r),oy=v.half?150:110,s=v.half?1:1.3,P=B.p.map(q=>[ox+q[0]*s,oy+q[1]*s]);
+  for(const q of P){const o=a*v.night;c.fillStyle=`rgba(236,242,255,${o*.18})`;c.beginPath();c.arc(q[0],q[1],6,0,7);c.fill();c.fillStyle=`rgba(244,248,255,${o})`;c.beginPath();c.arc(q[0],q[1],2.1,0,7);c.fill()}
+  const k=cl((g-2.5)/5)*B.l.length;c.strokeStyle=`rgba(200,214,250,${.42*a*v.night})`;c.lineWidth=1;c.beginPath();
+  B.l.forEach(([i,j],n)=>{const f=cl(k-n);if(f<=0)return;const A=P[i],Z=P[j];c.moveTo(A[0],A[1]);c.lineTo(A[0]+(Z[0]-A[0])*f,A[1]+(Z[1]-A[1])*f)});c.stroke()},
  vuurvliegjes(e,a,g,v){for(let i=0;i<26;i++){const x=(i*157%W)+16*Math.sin(v.k*.6+i),y=404+(i*37%74)+9*Math.sin(v.k*.8+i*2),o=a*v.night*cl(.5+.7*Math.sin(v.k*1.4+i*1.9));c.fillStyle=`rgba(236,236,120,${o*.16})`;c.beginPath();c.arc(x,y,7,0,7);c.fill();c.fillStyle=`rgba(250,246,170,${o})`;c.beginPath();c.arc(x,y,1.8,0,7);c.fill()}}
 };
+// Natuurkalender: wat er nu buiten gebeurt, per halve maand
+const NATUUR=['Hazelaar en els hangen vol katjes, het eerste stuifmeel komt al vrij.','Koolmezen zingen hun lentelied, ook op koude dagen.',
+ 'Sneeuwklokjes bloeien in bermen en tuinen.','Ganzen en kraanvogels trekken weer naar het noorden.',
+ 'Kikkers en padden trekken naar het water om eitjes te leggen.','De eerste citroenvlinders vliegen, de sleedoorn bloeit wit.',
+ 'De tjiftjaf is terug uit Afrika, de berken lopen uit.','De koekoek roept weer, fluitenkruid kleurt de bermen wit.',
+ 'Gierzwaluwen keren terug, de meidoorn bloeit.','Jonge vogels verlaten het nest, de vlier gaat bloeien.',
+ 'Glimwormen lichten op in warme nachten.','De langste dagen van het jaar, de linde begint te bloeien.',
+ 'Libellen boven het water, het graan kleurt goudgeel.','De eerste gierzwaluwen vertrekken alweer naar Afrika.',
+ 'Rond 12 augustus de Perseïden: vallende sterren.','De heide bloeit paars op de Veluwe.',
+ 'Zwaluwen en ooievaars trekken naar het zuiden, de bramen zijn rijp.','Edelherten burlen op de Veluwe.',
+ 'Paddenstoelen schieten uit de grond, eikels en beukennootjes vallen.','Bomen kleuren geel en rood, wintergasten als ganzen komen aan.',
+ 'De bladeren vallen, egels zoeken een plek voor hun winterslaap.','Grote zwermen spreeuwen dansen in de schemering.',
+ 'Lijsters en kramsvogels eten de bessen uit de struiken.','De dagen lengen weer, hulst en klimop dragen bessen.'];
 const tm=x=>{const m=Math.floor(x*60+.5);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},put=(i,x)=>{if($(i).textContent!==x)$(i).textContent=x};
 function draw(now,real){
  const dn=new Date(),t=dn.getHours()+dn.getMinutes()/60+dn.getSeconds()/3600,v=vs,se=season(),s={r:st.rise,s:st.set},wx=st.wx,k=now/1000;
@@ -256,37 +292,39 @@ function draw(now,real){
  $('scr').style.transform=`translate(${(vw-W*sc)/2}px,${Math.max(0,(vh-H*sc)/2)}px) scale(${sc})`;
  const w=Math.round(W*d);if(cv.width!==w){cv.width=w;cv.height=Math.round(H*d)}c.setTransform(d,0,0,d,0,0);c.fillStyle='#0a1220';c.fillRect(0,0,W,H);if(half)c.translate(0,-44);
  const f=(t-s.r)/(s.s-s.r),on=f>=0&&f<=1,F=cl(f),key=i=>F<.5?mix(hex(M.o[i]),hex(M.m[i]),F*2):mix(hex(M.m[i]),hex(M.a[i]),(F-.5)*2),dk=cl(Math.max(s.r-t,t-s.s)/.25);
- const SC=key(0);sun=mix(SC,hex(M.n[0]),dk);tint=mix(key(1),hex(M.n[1]),dk);
+ const SC=key(0);sun=mix(SC,hex(M.n[0]),dk);tint=dk<.5?mix(key(1),[96,128,214],dk*2):mix([96,128,214],hex(M.n[1]),(dk-.5)*2);
  const day=cl((t-s.r+.6)/1.2)*cl((s.s+.6-t)/1.2),noon=on?Math.sin(f*Math.PI):0,gray=wx==='helder'?0:1,night=1-day,BG=[10,18,32];
  const twi=Math.max(Math.exp(-((t-s.r)**2)/.9),Math.exp(-((t-s.s)**2)/.9)),hor=mix(mix([20,33,58],[46,72,104],day),sun,(.12*day+.25*twi)*(1-gray*.65));
  const g=c.createLinearGradient(0,0,0,440);g.addColorStop(0,css(mix(BG,[17,31,54],day*.8)));g.addColorStop(.5,css(mix(BG,hor,.34)));g.addColorStop(1,css(hor));c.fillStyle=g;c.fillRect(0,0,W,H);
  const X0=(half?150:390)*W/W0,XW=(half?430:580)*W/W0,hs=half?.84:1,hz=384,SH={winter:190,lente:250,zomer:300,herfst:250}[se]*hs;
  const stv=cl(night*1.5-.4)*(1-gray*.85);if(stv>0)for(const q of stars){if(q[0]>W)continue;c.fillStyle=`rgba(200,214,238,${stv*(.4+.3*Math.sin(k*1.1+q[3]))})`;c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
  if(shoot){const q=(real-shoot)/1300;if(q>1)shoot=null;else{const x=W*.73-q*W*.44,y=70+q*150,z=c.createLinearGradient(x,y,x+160,y-43);z.addColorStop(0,`rgba(255,255,255,${1-q*q})`);z.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=z;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+160,y-43);c.stroke()}}
- const nl=24-s.s+s.r,mt=((t-s.s+24)%24)/nl;if(mt<1){const e=Math.sin(mt*Math.PI);moon(X0+mt*XW,hz+20-e*300*hs*(half?.72:1),38,dn,cl(night*1.4)*(1-gray*.75))}
+ const nl=24-s.s+s.r,mt=((t-s.s+24)%24)/nl;if(mt<1){const e=Math.sin(mt*Math.PI);moon(X0+mt*XW,hz+20-e*300*hs*(half?.72:1),38,dn,cl(night*1.4))}
  if(t>s.r-.25&&t<s.s){const up=cl(Math.min(t-(s.r-.25),s.s-t)/.25),e=Math.sin(f*Math.PI),x=X0+f*XW,y=hz-e*SH+56*(1-up),o=(1-gray*.12)*(.35+.65*up);
   for(const[R,a]of[[420,.26],[150,.42]]){const q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,css(SC,a*o));q.addColorStop(.5,css(SC,a*o*.28));q.addColorStop(1,css(SC,0));c.fillStyle=q;c.fillRect(x-R,y-R,2*R,2*R)}
   const q=c.createRadialGradient(x,y-8,4,x,y,38);q.addColorStop(0,css(mix(SC,[255,246,222],.55),o));q.addColorStop(1,css(SC,o));c.fillStyle=q;c.beginPath();c.arc(x,y,38,0,7);c.fill()}
  const snow=wx==='sneeuw',ed=(o)=>snow?`rgba(226,234,246,${o+.35})`:css(mix(sun,[150,170,205],night*.6),o);
  const env={day,night,twi,wx,se,k,real,half,hor,ed,gray,lf:[232,222,206],f,snow,mt};last_=env;run('sky',env);run('xmas',env);run('land',env);
  if((draw.n=(draw.n||0)+1)%30===1||!ground){const sr=$('scr').getBoundingClientRect(),wr=$('wrap').getBoundingClientRect(),hy=half?44:0,f=wr.height/329;
-  ground={l:(wr.left-sr.left)/sc+90*f/sc,r:(wr.right-sr.left)/sc-90*f/sc,y:(wr.top-sr.top+392*f)/sc+hy-6,f:f/sc,x0:(wr.left-sr.left)/sc}}
+  ground={l:(wr.left-sr.left)/sc+90*f/sc,r:(wr.right-sr.left)/sc-90*f/sc,y:(wr.top-sr.top+380*f)/sc+hy-6,f:f/sc,x0:(wr.left-sr.left)/sc}}
  land(0,-dist*.03,css(mix(mix([18,29,49],hor,.3),[120,140,170],snow?.16:0)),ed(.28));
  land(1,-dist*.07,css(mix([14,24,41],[110,130,160],snow?.13:0)),ed(.36));
+ run('veld',env);
  const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1;
  for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;c.globalAlpha=cl(Math.max((half?60:320)-X,X-(half?590:960))/70);tree(x-o2,hill(x-o2-dist*.07,1)+2,z*.8,se,snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',[css(mix(lf,BG,.72)),css(lf,.75)])}c.globalAlpha=1;
- land(2,o2,css(BG),ed(.16));
+ land(2,o2,css(BG),ed(.3));
  run('near',env);
  const mask=c.createLinearGradient(0,468,0,530);mask.addColorStop(0,'rgba(10,18,32,0)');mask.addColorStop(1,'rgba(10,18,32,1)');c.fillStyle=mask;c.fillRect(0,468,W,H);
  if(wx==='mist')for(let i=0;i<3;i++){const y=350+i*52+6*Math.sin(k*.3+i),q=c.createLinearGradient(0,y-45,0,y+45);q.addColorStop(0,'rgba(166,178,198,0)');q.addColorStop(.5,`rgba(166,178,198,${.16+.12*day})`);q.addColorStop(1,'rgba(166,178,198,0)');c.fillStyle=q;c.fillRect(0,y-45,W,90)}
  if(wx==='regen'){c.strokeStyle='rgba(170,195,228,.3)';c.lineWidth=1.2;c.beginPath();const a=.1+v/300;for(const q of drops){const y=(q[1]+k*640*q[2])%H,x=(q[0]+k*640*q[2]*a)%W;c.moveTo(x,y);c.lineTo(x+18*a*q[2],y+18*q[2])}c.stroke()}
  if(snow){c.fillStyle='rgba(235,241,250,.7)';for(const q of drops){const y=(q[1]+k*46*q[2])%H,x=((q[0]+16*Math.sin(k*.7+q[3])+dist*.35*q[2])%W+W)%W;c.beginPath();c.arc(x,y,2.7*q[2],0,7);c.fill()}}
  if((se==='lente'||se==='herfst')&&wx==='helder'){c.fillStyle=css(lf,.65);for(const q of drops.slice(0,22)){const y=205+(q[1]+k*20*q[2])%200,x=((q[0]+20*Math.sin(k*.8+q[3])+dist*.3*q[2])%W+W)%W;c.beginPath();c.ellipse(x,y,3.4*q[2],1.8*q[2],k+q[3],0,7);c.fill()}}
- const uv=cl(dk),n=mix(mix(tint,[255,244,226],.62),[188,150,255],uv*.6),go=(sweep?1:0)*(1+.12*uv),band=820*.5,x=-band+(820+2*band)*phase,st0=x-band*1.2,L=band*2,pc=q=>((st0+L*q)/820*100).toFixed(2)+'%';
+ const uv=cl(dk),n=mix(mix(tint,[255,244,226],.62),[60,96,255],uv*.75),go=(sweep?1:0)*(1+.15*uv),band=820*.5,x=-band+(820+2*band)*phase,st0=x-band*1.2,L=band*2,pc=q=>((st0+L*q)/820*100).toFixed(2)+'%';
  $('tint').style.background=css(tint);$('tint').style.opacity=(glow+(1-glow)*(.86+.14*(Math.sin(breath*6.283)+1)/2)).toFixed(3);
  $('flow').style.background=`linear-gradient(90deg,transparent ${pc(0)},${css(n,.1*go)} ${pc(.2)},${css(n,.34*go)} ${pc(.42)},${css(n,.58*go)} ${pc(.6)},${css(n,.34*go)} ${pc(.76)},${css(n,.1*go)} ${pc(.9)},transparent ${pc(1)})`;
  $('beam').style.opacity=$('lamp').style.opacity=cl(night*1.3+(gray?.45:0));
  put('under',on?'Zon '+tm(s.r)+' – '+tm(s.s):st.meteor?st.meteor:'Zon op om '+tm(s.r));
+ put('natuur',NATUUR[dn.getMonth()*2+(dn.getDate()>15?1:0)]);
  put('clock',String(dn.getHours()).padStart(2,'0')+':'+String(dn.getMinutes()).padStart(2,'0'));put('kmh',''+st.v);put('date',st.date);
  put('temp',st.temp==null?'':st.temp+'°');put('wtxt',st.wtxt);
 }
@@ -303,10 +341,10 @@ function loop(now){requestAnimationFrame(loop);
  tick(now);draw(calm.matches&&!shoot?0:now,now)}
 // Gegevens uit de app
 window.ow={set(o){Object.assign(st,o);
- put('avg',st.avg==null?'–':''+st.avg);put('tkm',st.km);put('tunit',st.unit);
+ if(st.dagdiff!=null){const d=st.dagdiff;put('dagd',d>0?'+'+d+' min licht sinds gisteren':d<0?'−'+(-d)+' min licht sinds gisteren':'even lang licht als gisteren')}put('tkm',st.km);put('tunit',st.unit);
  if(st.sym!==$('sym').textContent){put('sym',st.sym);if(st.glyph&&st.glyph.length)$('symg').innerHTML=st.glyph.map(p=>`<path d="${p.replace(/"/g,'')}"/>`).join('')}
  const sg=$('sign');sg.classList.toggle('hide',st.sign==null);if(st.sign!=null){sg.textContent=st.sign;sg.classList.toggle('plain',!st.ring)}
- const wn=$('warn');wn.classList.toggle('hide',!st.inc);if(st.inc){put('warnt',st.inc);wn.classList.toggle('mild',!st.serious)}
+ const wn=$('warn');wn.classList.toggle('hide',!st.inc);$('natbox').classList.toggle('hide',!!st.inc);if(st.inc){put('warnt',st.inc);wn.classList.toggle('mild',!st.serious)}
  for(const el of document.querySelectorAll('[data-tile]')){const lb=st.labels[el.dataset.tile];if(lb)el.querySelector('span').textContent=lb}}};
 // Tikken en lang drukken (lang drukken op een van de eerste vier knoppen: andere app kiezen)
 for(const el of document.querySelectorAll('[data-tile]')){let tmr=null,long=false;const id=el.dataset.tile;
