@@ -1,12 +1,11 @@
 # Bouwt Onderweg op GitHub en zet de APK als release online.
-# Gebruik: tabblad Actions → "Bouw Onderweg" → Run workflow → vul het versienummer in (bijv. 3.6).
 name: Bouw Onderweg
 
 on:
   workflow_dispatch:
     inputs:
       versie:
-        description: "Versienummer, bijvoorbeeld 3.6"
+        description: "Versienummer, bijvoorbeeld 3.7"
         required: true
 
 permissions:
@@ -37,13 +36,14 @@ jobs:
           echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
           echo "VERSION_CODE=$((MAJ*100+MIN))" >> "$GITHUB_ENV"
 
-      - name: Sleutel van je pc (zodat de radio de update accepteert)
+      - name: Vaste sleutel (zodat de radio elke update accepteert)
         env:
           SLEUTEL: ${{ secrets.DEBUG_KEYSTORE }}
         run: |
-          if [ -z "$SLEUTEL" ]; then echo "Geheim DEBUG_KEYSTORE ontbreekt (Settings → Secrets → Actions)"; exit 1; fi
-          mkdir -p ~/.android
-          echo "$SLEUTEL" | base64 -d > ~/.android/debug.keystore
+          if [ -z "$SLEUTEL" ]; then echo "Geheim DEBUG_KEYSTORE ontbreekt (Settings, Secrets, Actions)"; exit 1; fi
+          printf '%s' "$SLEUTEL" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/onderweg.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/onderweg.keystore" -storepass android -alias androiddebugkey
+          echo "ONDERWEG_KEYSTORE=$RUNNER_TEMP/onderweg.keystore" >> "$GITHUB_ENV"
 
       - name: Bouwen
         run: gradle assembleDebug --no-daemon
