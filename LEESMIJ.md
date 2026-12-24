@@ -1,6 +1,6 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
-## Nieuw in versie 3.9
+## Nieuw in versie 4.0
 - Onder de zontijden: hoeveel minuten licht er sinds gisteren bij is gekomen (of af).
 - "In de natuur": elke twee weken een regel over wat er nu buiten gebeurt.
 - Verkeersmelding neemt tijdelijk de plek van de natuurregel in.
