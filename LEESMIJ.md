@@ -1,5 +1,8 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.2
+- Af en toe een stuk bergland: hoge toppen achter de heuvels.
+
 ## Nieuw in versie 4.1
 - Koplampen stoppen op de weg.
 - Auto-knop weg uit de onderste rij (tik op de auto opent dezelfde pagina).
