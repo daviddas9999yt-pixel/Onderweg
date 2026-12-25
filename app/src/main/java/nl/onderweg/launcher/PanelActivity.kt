@@ -328,7 +328,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         o.put("temp", temp ?: org.json.JSONObject.NULL)
         val kind = weatherKind(wcode, rain)
         o.put("wx", kind)
-        o.put("wtxt", rain ?: when (kind) { "mist" -> "Mist"; "sneeuw" -> "Sneeuw"; else -> if (temp == null) "" else "Blijft droog" })
+        o.put("wtxt", rain ?: when (kind) { "mist" -> "Mist"; "sneeuw" -> "Sneeuw"; "regen" -> "Lichte regen, straks droog"; else -> if (temp == null) "" else "Blijft droog" })
         o.put("sym", symbol?.name?.uppercase(nl) ?: "")
         o.put("glyph", org.json.JSONArray(symbol?.paths ?: emptyList<String>()))
         o.put("date", now.format(dateFmt).uppercase(nl))
@@ -356,8 +356,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
             "apps" -> openTile(Slot.APPS)
             "waze" -> if (fullScreen) { if (!Launch.split(ctx)) Launch.toast(ctx, "Waze niet gevonden") }
                 else if (!Launch.app(ctx, Pkg.WAZE)) Launch.toast(ctx, "Waze niet gevonden")
-            "radio" -> { val pkg = Launch.findByLabel(ctx, "Radio Nederland", "Radio NL", "RADIONL")
-                if (pkg == null || !Launch.app(ctx, pkg)) Launch.toast(ctx, "Radio Nederland niet gevonden") }
+            "radio" -> if (!Launch.radio(ctx)) Launch.toast(ctx, "Radio NL niet gevonden")
             "gemini" -> if (!Launch.assistant(ctx, inSplit = !fullScreen)) Launch.toast(ctx, "Geen spraakassistent gevonden")
             "clock" -> screen = Screen.Instellingen
             "weather" -> if (!Launch.rainRadar(ctx)) Launch.toast(ctx, "Buienradar niet gevonden")

@@ -72,6 +72,17 @@ object Launch {
     }
 
     /** Microfoonknop: opent Gemini. Staat Gemini er niet op, dan de gewone spraakassistent. */
+    /** Radio NL naast Waze: via het tweetal "Waze + Radio NL" uit Split Screen, anders naast Onderweg, anders heel scherm. */
+    fun radio(ctx: Context): Boolean {
+        val pkg = findByLabel(ctx, "Radio Nederland", "Radio NL", "RADIONL") ?: return false
+        val sp = findSplitApp(ctx)
+        if (sp != null && (startSplitShortcut(ctx, sp, "Radio NL") || startSplitShortcut(ctx, sp, "Radio Nederland"))) return true
+        val i = ctx.packageManager.getLaunchIntentForPackage(pkg)
+        val svc = SplitService.instance
+        if (svc != null && i != null) { svc.splitWith(i, ctx); return true }
+        return app(ctx, pkg, adjacent = true)
+    }
+
     fun assistant(ctx: Context, inSplit: Boolean = false): Boolean {
         // In gesplitst scherm: het tweetal "Waze + Gemini" uit Split Screen, zodat Waze links blijft
         if (inSplit) {

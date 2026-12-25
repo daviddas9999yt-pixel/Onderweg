@@ -67,6 +67,25 @@ fun SettingsScreen(
             Text("Instellingen", color = C.Text, fontSize = t(28), fontWeight = FontWeight.Light)
         }
 
+        // Updates bovenaan, zodat je snel kunt zoeken
+        Text("UPDATES", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .background(C.Card, RoundedCornerShape(d(14)))
+                .border(1.dp, C.Line, RoundedCornerShape(d(14)))
+                .clickable(onClick = onCheckUpdate)
+                .padding(horizontal = d(18), vertical = d(14)),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(d(3))) {
+                Text("Versie $version", color = C.Text, fontSize = t(19), fontWeight = FontWeight.Medium)
+                Text("Tik om op GitHub te kijken of er een nieuwere versie is.", color = C.Muted, fontSize = t(14), lineHeight = t(19))
+            }
+            Text("ZOEK", color = C.Orange, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
+        }
+
+
         // Thema van het startscherm
         Text("THEMA", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
         AppTheme.entries.forEach { th ->
@@ -185,24 +204,6 @@ fun SettingsScreen(
             }
             Spacer(Modifier.width(d(12)))
             Text(if (on) "AAN" else "UIT", color = if (on) C.Orange else C.Muted, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
-        }
-
-        Spacer(Modifier.height(d(8)))
-        Text("UPDATES", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .background(C.Card, RoundedCornerShape(d(14)))
-                .border(1.dp, C.Line, RoundedCornerShape(d(14)))
-                .clickable(onClick = onCheckUpdate)
-                .padding(horizontal = d(18), vertical = d(14)),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(d(3))) {
-                Text("Versie $version", color = C.Text, fontSize = t(19), fontWeight = FontWeight.Medium)
-                Text("Tik om op GitHub te kijken of er een nieuwere versie is.", color = C.Muted, fontSize = t(14), lineHeight = t(19))
-            }
-            Text("ZOEK", color = C.Orange, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
         }
 
         Spacer(Modifier.height(d(8)))

@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.4
+- Updates bovenaan in Instellingen.
+- Regentekst klopt met het weer ("Lichte regen, straks droog").
+- Radio-knop opent Radio NL naast Waze (via Split Screen-tweetal).
+
 ## Nieuw in versie 4.3
 - Landschap onthoudt waar je was (geen opspringende bergen meer).
 - Home-knop brengt je vanuit Alle apps/Verbruik/Instellingen terug naar het startscherm.
