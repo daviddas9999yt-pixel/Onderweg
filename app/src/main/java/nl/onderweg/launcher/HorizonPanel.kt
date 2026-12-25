@@ -37,6 +37,7 @@ object HorizonWeb {
         w.isHorizontalScrollBarEnabled = false
         w.overScrollMode = View.OVER_SCROLL_NEVER
         w.settings.javaScriptEnabled = true
+        w.settings.domStorageEnabled = true // onthoudt waar je in het landschap was
         w.settings.allowContentAccess = false
         w.settings.setSupportZoom(false)
         w.settings.mediaPlaybackRequiresUserGesture = true

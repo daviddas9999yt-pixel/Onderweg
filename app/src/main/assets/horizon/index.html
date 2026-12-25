@@ -77,7 +77,7 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
  <div data-tile="verbruik"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 21V5A2 2 0 0 1 7 3H13A2 2 0 0 1 15 5V21ZM5 10H15M15 8 18 10V17A1.5 1.5 0 0 0 21 17V9L18 6"/></svg><span>Verbruik</span></div>
  <div data-tile="apps"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="fill:var(--cu);stroke:none"><path d="M3 3h5v5H3zM9.500 3h5v5h-5zM16 3h5v5h-5zM3 9.500h5v5H3zM9.500 9.500h5v5h-5zM16 9.500h5v5h-5zM3 16h5v5H3zM9.500 16h5v5h-5zM16 16h5v5h-5z"/></svg><span>Alle apps</span></div>
  <div data-tile="waze"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M12 3 19 20 12 16 5 20Z"/></svg><span>Waze</span></div>
- <div data-tile="gemini"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11A6.5 6.5 0 0 0 18.500 11M12 17.5V21"/></svg><span>Gemini</span></div>
+ <div data-tile="radio"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8 17 3.5"/><circle cx="15.5" cy="14" r="2.6"/><path d="M6.5 12.5H10M6.5 15.5H10"/></svg><span>Radio</span></div>
 </div></div></div>
 <script>
 {
@@ -89,7 +89,7 @@ const season=()=>{const m=new Date().getMonth();return m===11||m<2?'winter':m<5?
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k),css=(a,o=1)=>`rgba(${a.map(Math.round).join()},${o})`,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const M={o:['#FF8A2A','#FF7424'],m:['#FFD23F','#FFAA2B'],a:['#FF4A1E','#F23E1A'],n:['#8FA9D6','#7FB8FF']};
-let sun=hex(M.a[0]),tint=hex(M.a[1]),dist=0,phase=0,sweep=false,glow=0,breath=0,shoot=null,last=0,lastDraw=0,vs=0;
+let sun=hex(M.a[0]),tint=hex(M.a[1]),dist=(()=>{try{return +localStorage.getItem('ow_dist')||0}catch(e){return 0}})(),phase=0,sweep=false,glow=0,breath=0,shoot=null,last=0,lastDraw=0,vs=0;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const stars=Array.from({length:230},()=>[rnd()*2000,rnd()*420,.5+rnd(),rnd()*6]),drops=Array.from({length:130},()=>[rnd()*W,rnd()*H,.5+rnd()*.5,rnd()*6]);
 let ground=null;
@@ -342,7 +342,7 @@ function loop(now){requestAnimationFrame(loop);
  const half=innerWidth/innerHeight<1.3,fps=(vs<3&&!E.length&&!shoot)?15:half?24:30;
  if(now-lastDraw<1000/fps-2)return;lastDraw=now;
  const dt=Math.min(.1,(now-last)/1000);last=now;vs+=(st.v-vs)*Math.min(1,dt*1.5);
- if(!calm.matches){dist+=vs*dt*4;
+ if(!calm.matches){dist+=vs*dt*4;if(now-(window._ds||0)>5000){window._ds=now;try{localStorage.setItem('ow_dist',String(dist))}catch(e){}}
   // Het licht begint pas vanaf zo'n 20 km/u. Ga je langzamer of sta je stil, dan maakt de lopende gloed zijn rondje af en komt er geen nieuwe.
   const want=vs>=(sweep?12:20);
   if(sweep){const x=Math.max(Math.min(vs,140),25)/130;phase+=dt*(.08+x*x*.42);if(phase>=1){phase=0;sweep=want}}else if(want){sweep=true;phase=0}

@@ -39,6 +39,8 @@ class PanelActivity : ComponentActivity() {
     private lateinit var trip: TripTracker
     private val fullScreen = androidx.compose.runtime.mutableStateOf(true)
     private val shown = androidx.compose.runtime.mutableStateOf(true)
+    /** Telt hoe vaak de home-knop is ingedrukt terwijl Onderweg al open was. */
+    private val homePress = androidx.compose.runtime.mutableIntStateOf(0)
 
     override fun onStart() { super.onStart(); shown.value = true }
     override fun onStop() { shown.value = false; super.onStop() }
@@ -71,7 +73,7 @@ class PanelActivity : ComponentActivity() {
             if (c != null) {
                 CrashScreen(c, onClose = { CrashLog.clear(this); crash.value = null })
             } else {
-                OnderwegApp(trip, fullScreen.value, shown.value)
+                OnderwegApp(trip, fullScreen.value, shown.value, homePress.intValue)
             }
         }
         maybeStartWaze(intent)
@@ -80,6 +82,8 @@ class PanelActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        // Home-knop terwijl je al in Onderweg zit (bijv. in Alle apps): terug naar het startscherm
+        if (intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_HOME)) homePress.intValue++
         maybeStartWaze(intent)
     }
 
@@ -115,7 +119,7 @@ private val timeFmt = DateTimeFormatter.ofPattern("HH:mm", nl)
 private val dateFmt = DateTimeFormatter.ofPattern("EEEE d MMMM", nl)
 
 @Composable
-private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) {
+private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, homePress: Int = 0) {
     val ctx = LocalContext.current
     val prefs = remember { SlotPrefs(ctx) }
     val symbols = remember { SymbolRepo(ctx) }
@@ -123,6 +127,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) 
     var lightStyles by remember { mutableStateOf(settings.allStyles()) }
     var theme by remember { mutableStateOf(settings.theme()) }
     var screen by remember { mutableStateOf<Screen>(Screen.Panel) }
+    LaunchedEffect(homePress) { if (homePress > 0) screen = Screen.Panel }
     var prefsVersion by remember { mutableIntStateOf(0) }
 
     // Klok
@@ -351,6 +356,8 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) 
             "apps" -> openTile(Slot.APPS)
             "waze" -> if (fullScreen) { if (!Launch.split(ctx)) Launch.toast(ctx, "Waze niet gevonden") }
                 else if (!Launch.app(ctx, Pkg.WAZE)) Launch.toast(ctx, "Waze niet gevonden")
+            "radio" -> { val pkg = Launch.findByLabel(ctx, "Radio Nederland", "Radio NL", "RADIONL")
+                if (pkg == null || !Launch.app(ctx, pkg)) Launch.toast(ctx, "Radio Nederland niet gevonden") }
             "gemini" -> if (!Launch.assistant(ctx, inSplit = !fullScreen)) Launch.toast(ctx, "Geen spraakassistent gevonden")
             "clock" -> screen = Screen.Instellingen
             "weather" -> if (!Launch.rainRadar(ctx)) Launch.toast(ctx, "Buienradar niet gevonden")

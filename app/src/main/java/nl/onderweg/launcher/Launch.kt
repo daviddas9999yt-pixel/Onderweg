@@ -32,6 +32,17 @@ object Pkg {
 object Launch {
 
     /** Opent een app. Met [adjacent] komt hij naast het paneel in gesplitst scherm (als de radio dat toestaat). */
+    /** Zoekt een app op zijn naam (bijv. "Radio NL"), ongeacht spaties, punten of hoofdletters. */
+    fun findByLabel(ctx: Context, vararg names: String): String? {
+        val norm = { t: String -> t.lowercase().filter { it.isLetterOrDigit() } }
+        val want = names.map(norm)
+        val pm = ctx.packageManager
+        val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val apps = pm.queryIntentActivities(main, 0)
+        return apps.firstOrNull { norm(it.loadLabel(pm).toString()) in want }?.activityInfo?.packageName
+            ?: apps.firstOrNull { r -> val l = norm(r.loadLabel(pm).toString()); want.any { l.startsWith(it) } }?.activityInfo?.packageName
+    }
+
     fun app(ctx: Context, pkg: String, adjacent: Boolean = false): Boolean {
         val i = ctx.packageManager.getLaunchIntentForPackage(pkg) ?: return false
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

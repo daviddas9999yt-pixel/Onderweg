@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.3
+- Landschap onthoudt waar je was (geen opspringende bergen meer).
+- Home-knop brengt je vanuit Alle apps/Verbruik/Instellingen terug naar het startscherm.
+- Radio-knop (Radio Nederland) in plaats van Gemini.
+
 ## Nieuw in versie 4.2
 - Af en toe een stuk bergland: hoge toppen achter de heuvels.
 
