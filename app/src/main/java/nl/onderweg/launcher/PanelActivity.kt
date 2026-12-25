@@ -175,6 +175,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) 
     // Meldingen onderweg (ongevallen, pech, obstakels): klein bestand, elke 3 minuten tijdens het rijden
     val incidents = remember { IncidentRepo(matrix) }
     var incidentAhead by remember { mutableStateOf<NearIncident?>(null) }
+    var fastAt by remember { mutableStateOf(0L) }
     var incidentsVersion by remember { mutableStateOf(0L) }
     LaunchedEffect(hasPos) {
         while (hasPos) {
@@ -183,9 +184,16 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean) 
                 if (System.currentTimeMillis() - incidents.fetchedAt > 3 * 60 * 1000L && incidents.refresh()) {
                     incidentsVersion = incidents.fetchedAt
                 }
-                incidentAhead = if (p.hasBearing() && trip.speedKmh >= 20) {
-                    incidents.aheadOf(p.latitude, p.longitude, p.bearing.toDouble())
-                } else null
+                // Alleen op snelweg/provinciale weg: je reed de laatste 5 minuten minstens één keer 70+.
+                // Zo blijft het in de stad rustig, maar verdwijnt de melding niet als je afremt voor de file.
+                val now = System.currentTimeMillis()
+                if (trip.speedKmh >= 70) fastAt = now
+                val buitenweg = now - fastAt < 5 * 60 * 1000L
+                incidentAhead = when {
+                    !buitenweg -> null
+                    p.hasBearing() && trip.speedKmh >= 20 -> incidents.aheadOf(p.latitude, p.longitude, p.bearing.toDouble())
+                    else -> incidentAhead // langzaam of stil: laatste melding laten staan
+                }
             }
             delay(5000L)
         }

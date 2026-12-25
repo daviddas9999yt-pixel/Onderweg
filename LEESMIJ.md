@@ -1,5 +1,11 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.1
+- Koplampen stoppen op de weg.
+- Auto-knop weg uit de onderste rij (tik op de auto opent dezelfde pagina).
+- Noorderlicht als verrassing.
+- Verkeersmeldingen alleen buiten de stad (na 70+ km/u in de laatste 5 minuten).
+
 ## Nieuw in versie 4.0
 - Onder de zontijden: hoeveel minuten licht er sinds gisteren bij is gekomen (of af).
 - "In de natuur": elke twee weken een regel over wat er nu buiten gebeurt.
