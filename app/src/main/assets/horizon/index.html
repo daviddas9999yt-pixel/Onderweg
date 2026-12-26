@@ -162,7 +162,7 @@ function boom(k,x,y,z,se,ink,leaf,h,snow,px=x){
 // Verre boompjes op de achterste heuvels en een bosrand op de middelste
 function verbos(off,l,fill,edge,dens){const step=l===0?12:11;
  c.beginPath();let open=false,lastX=0,lastY=0;
- for(let sx=-10;sx<=W+10;sx+=step){const X=sx+off,e=cl((Math.sin(X*(l===0?.0021:.0013)+(l===0?2:4.5))+Math.sin(X*.00057))*1.1-.9)*dens;
+ for(let sx=-10;sx<=W+10;sx+=step){const X=sx+off,e=cl((Math.sin(X*(l===0?.0021:.0013)+(l===0?2:4.5))+Math.sin(X*.00057))*1.1-1.45)*dens*2.2;
   if(e<=.02){if(open){c.lineTo(lastX,hill(lastX+off,l)+2);c.closePath();open=false}continue}
   const base=hill(sx+off,l)+1,naald=Math.floor(X/900)%2===0,hh=(l===0?13:30)*Math.sqrt(e)*(.6+.4*Math.abs(Math.sin(X*.7)));
   if(!open){c.moveTo(sx,base);open=true}
@@ -191,7 +191,7 @@ const K={
  haas:{ch:'near',d:16,ok:e=>e.night<.97},
  poes:{ch:'near',d:30,ok:e=>1},egel:{ch:'near',d:34,ok:e=>e.night>.3&&e.se!=='winter'},eekhoorn:{ch:'near',d:14,ok:e=>e.day>.5},das:{ch:'near',d:30,ok:e=>e.night>.6},
  schapen:{ch:'near',d:40,ok:e=>e.day>.5},koeien:{ch:'near',d:40,ok:e=>e.day>.5&&e.se!=='winter'},paard:{ch:'near',d:36,ok:e=>e.day>.4},vlinders:{ch:'near',d:24,ok:e=>e.day>.7&&(e.se==='lente'||e.se==='zomer')&&e.wx==='helder'},
- eenden:{ch:'sky',d:18,ok:e=>e.day>.3},nazca:{ch:'veld',d:70,ok:e=>1},sterrenbeeld:{ch:'sky',d:45,ok:e=>e.night>.9&&e.wx==='helder'},noorderlicht:{ch:'sky',d:70,ok:e=>e.night>.9&&e.wx==='helder'&&(e.se==='winter'||e.se==='herfst')},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
+ eenden:{ch:'sky',d:18,ok:e=>e.day>.3},sterrenbeeld:{ch:'sky',d:45,ok:e=>e.night>.9&&e.wx==='helder'},noorderlicht:{ch:'sky',d:70,ok:e=>e.night>.9&&e.wx==='helder'&&(e.se==='winter'||e.se==='herfst')},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
 // Dieren komen los van de grote verrassingen langs, op willekeurige momenten
 const DIER=new Set(['ganzen','spreeuwen','zwaluwen','ooievaar','uil','vleermuizen','hert','vos','vuurvliegjes','haas','buizerd','kraaien','reiger','poes','egel','eekhoorn','das','schapen','koeien','paard','vlinders','eenden','zwanen']);
 const GRAAS=new Set(['hert','schapen','koeien','paard']);
@@ -395,7 +395,8 @@ function draw(now,real){
  verbos(-dist*.07,1,css(mix([14,24,41],snow?[200,212,228]:[60,96,80],.34)),ed(.3),1);
  run('veld',env);
  const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1,ink=snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',LF=[css(mix(lf,BG,.72)),css(lf,.75),mix(lf,[255,250,235],.5),css(mix(lf,BG,.86))];
- for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;const fa=cl(Math.max((half?60:320)-X,X-(half?590:960))/70);if(fa<=0)continue;{const h=((i*2654435761)>>>0)%9973,bos=.5+.5*Math.sin(i*.37+1.3),k=bos>.82?2:[0,1,2,3,4,5,0,6,1,4,5,3][h%12];if(h%7!==0)boomA(fa,k,x-o2,hill(x-o2-dist*.07,1)+2,z*(k===1?1.45:k===2?1.25:1.1),se,ink,LF,h,snow)}}c.globalAlpha=1;
+ for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;const fa=1; // bomen stromen gewoon achter de auto langs
+ {const h=((i*2654435761)>>>0)%9973,zi=Math.floor(i/40),zone=(((zi*7919)>>>0)%4),berg=bergE((x-o2-dist*.07)*.43)>.25,fam=berg?[2]:[[1,0,0,1,5],[3,6,3,5],[4,5,4,2],[2]][zone],k=fam[h%fam.length];if(k===2?h%3===0:h%4===0)boomA(fa,k,x-o2,hill(x-o2-dist*.07,1)+2,z*(k===1?1.45:k===2?1.25:1.1),se,ink,LF,h,snow)}}c.globalAlpha=1;
  land(2,o2,css(BG),ed(.3));
  run('near',env);
  const mask=c.createLinearGradient(0,468,0,530);mask.addColorStop(0,'rgba(10,18,32,0)');mask.addColorStop(1,'rgba(10,18,32,1)');c.fillStyle=mask;c.fillRect(0,468,W,H);

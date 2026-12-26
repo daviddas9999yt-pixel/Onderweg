@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.6
+- Rustiger landschap: minder bomen, per streek één soort (in de bergen dennen).
+- Bomen stromen achter de auto langs in plaats van te vervagen.
+- Peruaanse lijnfiguren eruit.
+
 ## Nieuw in versie 4.5
 - Knoppen: Waze, YouTube, Verbruik, Radio, Alle apps.
 - Oude vormgeving (Klassiek) uit de instellingen.

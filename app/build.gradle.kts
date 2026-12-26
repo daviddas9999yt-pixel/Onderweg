@@ -13,8 +13,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Bij bouwen op GitHub komt het versienummer uit "Run workflow" (bijv. 3.6)
-        versionCode = (System.getenv("VERSION_CODE") ?: "45").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "4.5"
+        versionCode = (System.getenv("VERSION_CODE") ?: "46").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "4.6"
     }
 
     // Vaste sleutel bij bouwen op GitHub, zodat elke versie dezelfde handtekening heeft
