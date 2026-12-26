@@ -1,5 +1,12 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.9
+- Regenradar van Buienradar: regen en tekst kloppen met wat er echt valt.
+- Sneeuw: radar + Open-Meteo/temperatuur.
+- Wolken: hoeveelheid volgens de echte bewolking, drijven met de echte wind, vier soorten.
+- Windkracht in de tekst vanaf 5 Bft.
+- Geen bomen meer op de bergtoppen.
+
 ## Nieuw in versie 4.8
 - Terug naar de kleine simpele boompjes, vooraan maar af en toe.
 - Echte bossen in de verte op de achterste heuvels, rustig meebewegend.

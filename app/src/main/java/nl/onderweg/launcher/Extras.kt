@@ -333,14 +333,14 @@ private fun get(url: String): String {
     return c.inputStream.bufferedReader().use { it.readText() }
 }
 
-data class Weather(val temp: Int?, val rain: String?, val code: Int? = null, val wind: Double? = null)
+data class Weather(val temp: Int?, val rain: String?, val code: Int? = null, val wind: Double? = null, val clouds: Int? = null, val windDir: Int? = null)
 
 /** Temperatuur nu, en regen in het komende uur (per kwartier, Open-Meteo). */
 suspend fun fetchWeather(lat: Double, lon: Double): Weather? = withContext(Dispatchers.IO) {
     try {
         val j = JSONObject(get(
             "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
-                "&current=temperature_2m,precipitation,weather_code,wind_speed_10m&minutely_15=precipitation&forecast_minutely_15=6&timezone=auto"
+                "&current=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,cloud_cover&minutely_15=precipitation&forecast_minutely_15=6&timezone=auto"
         ))
         val cur = j.getJSONObject("current")
         val temp = cur.getDouble("temperature_2m").roundToInt()
@@ -363,11 +363,55 @@ suspend fun fetchWeather(lat: Double, lon: Double): Weather? = withContext(Dispa
             }
             else -> slots.firstOrNull { it.second >= wet }?.let { "Regen over ${roundQ(it.first)} min" }
         }
-        Weather(temp, rain, if (cur.has("weather_code")) cur.optInt("weather_code") else null,
-            if (cur.has("wind_speed_10m")) cur.optDouble("wind_speed_10m") else null)
+        // In Nederland en net daarbuiten: de echte regenradar van Buienradar gaat voor
+        var code: Int? = if (cur.has("weather_code")) cur.optInt("weather_code") else null
+        var rainText = rain
+        buienradar(lat, lon)?.let { br ->
+            rainText = br.text
+            val isRainCode = code != null && (code in 51..67 || code in 80..82 || code in 95..99)
+            val isSnowCode = code != null && (code in 71..77 || code == 85 || code == 86)
+            // De radar ziet alleen dát er iets valt; Open-Meteo en de temperatuur zeggen of het sneeuw is
+            if (br.now && !isRainCode && !isSnowCode) code = if (temp <= 1) 71 else 61
+            if (!br.now && (isRainCode || isSnowCode)) code = 3
+            val snowy = code != null && (code in 71..77 || code == 85 || code == 86)
+            if (snowy) rainText = rainText?.replace("Regen", "Sneeuw")
+        }
+        Weather(temp, rainText, code,
+            if (cur.has("wind_speed_10m")) cur.optDouble("wind_speed_10m") else null,
+            if (cur.has("cloud_cover")) cur.optInt("cloud_cover") else null,
+            if (cur.has("wind_direction_10m")) cur.optInt("wind_direction_10m") else null)
     } catch (_: Exception) {
         null
     }
+}
+
+private class Radar(val now: Boolean, val text: String?)
+
+/** Regen voor de komende twee uur uit de radar van Buienradar (per 5 minuten). Null buiten het gebied of bij een fout. */
+private fun buienradar(lat: Double, lon: Double): Radar? {
+    if (lat !in 50.5..54.0 || lon !in 2.5..7.6) return null
+    return try {
+        val txt = get("https://gpsgadget.buienradar.nl/data/raintext?lat=${"%.2f".format(java.util.Locale.US, lat)}&lon=${"%.2f".format(java.util.Locale.US, lon)}")
+        val now = java.time.LocalTime.now()
+        val slots = txt.lines().mapNotNull { l ->
+            val p = l.trim().split('|'); if (p.size < 2) return@mapNotNull null
+            val v = p[0].trim().replace(',', '.').toDoubleOrNull() ?: return@mapNotNull null
+            val t = runCatching { java.time.LocalTime.parse(p[1].trim()) }.getOrNull() ?: return@mapNotNull null
+            var mins = java.time.Duration.between(now, t).toMinutes().toInt()
+            if (mins < -720) mins += 1440
+            if (mins > 720) mins -= 1440
+            val mm = if (v <= 0) 0.0 else Math.pow(10.0, (v - 109) / 32)
+            if (mins in -4..120) mins.coerceAtLeast(0) to mm else null
+        }
+        if (slots.isEmpty()) return null
+        val wet = 0.1
+        val raining = slots.first().second >= wet
+        val text = if (raining) {
+            val dry = slots.firstOrNull { it.second < wet && it.first > 0 }
+            if (dry != null) "Regen, droog over ${roundQ(dry.first)} min" else "Regen, de komende twee uur"
+        } else slots.firstOrNull { it.second >= wet }?.let { "Regen over ${roundQ(it.first)} min" }
+        Radar(raining, text)
+    } catch (_: Exception) { null }
 }
 
 private fun roundQ(m: Int) = ((m + 7) / 15 * 15).coerceAtLeast(5)

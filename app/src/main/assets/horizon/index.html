@@ -58,6 +58,7 @@ html,body{margin:0;height:100%;background:#0a1220;color:var(--ink);font:400 16px
   <div data-tap="weather" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
    <div class="r" style="gap:8px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M7 18H17A4 4 0 0 0 17 10 5.5 5.5 0 0 0 6.5 11.5 3.3 3.3 0 0 0 7 18Z"/></svg><span id="temp" style="font-size:28px;font-weight:300"></span></div>
    <div id="wtxt" style="font-size:18px;color:var(--cu)"></div>
+   <div id="wnd" style="font-size:15px;color:var(--cu);opacity:.8"></div>
   </div>
  </div></div>
 <div id="mid">
@@ -162,7 +163,7 @@ function boom(k,x,y,z,se,ink,leaf,h,snow,px=x){
 // Bos in de verte: in sommige stukken staat een heel bos op de achterste heuvels; beweegt rustig mee
 function verbos0(off,fill,edge,snow){const L=2600;
  for(let sx=-20;sx<=W+20;sx+=7){const X=sx+off,zone=Math.floor(X/L),fr=X/L-zone,hz=((zone*2654435761)>>>0)%5;if(hz>1)continue;
-  const e=Math.min(1,Math.sin(fr*Math.PI)*2.2-.25);if(e<=0)continue;
+  const e=Math.min(1,Math.sin(fr*Math.PI)*2.2-.25)*(1-cl(bergE(X)*6));if(e<=0)continue;
   const r=((Math.floor(X/7)*2246822519)>>>0)%997/997,base=hill(sx+off,0)+3,hh=(10+r*16)*e,naald=hz===0||(r>.5&&hz===1);
   c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1;c.beginPath();
   if(naald){c.moveTo(sx-5,base);c.lineTo(sx,base-hh);c.lineTo(sx+5,base);}else{c.moveTo(sx-6,base);c.quadraticCurveTo(sx-7,base-hh*1.1,sx,base-hh);c.quadraticCurveTo(sx+7,base-hh*1.1,sx+6,base)}
@@ -183,7 +184,12 @@ function verbos(off,l,fill,edge,dens){const step=l===0?12:11;
 function tree(x,y,z,se,ink,leaf){c.strokeStyle=ink;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y+2);c.lineTo(x,y-32*z);
  if(se==='winter'){for(const[f,a,b]of[[-11,-8,-23],[-14,8,-27],[-20,-6,-33],[-24,5,-36]]){c.moveTo(x,y+f*z);c.lineTo(x+a*z,y+b*z)}c.stroke();return}
  c.stroke();c.fillStyle=leaf[0];c.strokeStyle=leaf[1];c.beginPath();c.ellipse(x,y-30*z,10*z,14*z,0,0,7);c.fill();c.stroke()}
-let MN=null;
+let MN=null,CX=0,CL=0;
+// Wolkvormen: stapelwolk, klein plukje, lange lage wolk, hoge bol
+const CLS=[[[-56,4,32,27],[-18,-14,37,36],[24,-8,33,32],[58,6,27,24],[0,13,70,16]],
+ [[-20,2,24,21],[8,-6,22,22],[30,4,16,15],[2,10,36,12]],
+ [[-78,4,28,17],[-40,-5,31,23],[-2,-3,30,22],[36,0,28,20],[72,5,24,15],[0,11,96,12]],
+ [[-34,4,26,24],[-2,-20,30,36],[28,-4,26,27],[50,8,18,16],[0,13,60,15]]];
 function moon(x,y,R,date,a){MN={x,y,a,t:performance.now()};const p=(((date-Date.UTC(2000,0,6,18,14))/864e5+.9)%29.530588)/29.530588,k=Math.cos(p*2*Math.PI),q=c.createRadialGradient(x,y,R*.6,x,y,R*5);
  q.addColorStop(0,`rgba(190,208,240,${.32*a})`);q.addColorStop(1,'rgba(190,208,240,0)');c.fillStyle=q;c.fillRect(x-R*5,y-R*5,R*10,R*10);
  c.fillStyle=`rgba(36,50,78,${a})`;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.save();c.translate(x,y);if(p>=.5)c.scale(-1,1);
@@ -400,6 +406,17 @@ function draw(now,real){
  const X0=(half?150:390)*W/W0,XW=(half?430:580)*W/W0,hs=half?.84:1,hz=384,SH={winter:190,lente:250,zomer:300,herfst:250}[se]*hs;
  const stv=cl(night*1.5-.4)*(1-gray*.85);if(stv>0)for(const q of stars){if(q[0]>W)continue;c.fillStyle=`rgba(200,214,238,${stv*(.4+.3*Math.sin(k*1.1+q[3]))})`;c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
  if(shoot){const q=(real-shoot)/1300;if(q>1)shoot=null;else{const x=W*.73-q*W*.44,y=70+q*150,z=c.createLinearGradient(x,y,x+160,y-43);z.addColorStop(0,`rgba(255,255,255,${1-q*q})`);z.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=z;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+160,y-43);c.stroke()}}
+ // Wolken: zoveel als er echt zijn, drijven met de echte wind; zon en maan blijven ervoor
+ {const cov=(st.clouds??(gray?80:15))/100,n=Math.round(cov*8.5);{const nw=performance.now();CX+=Math.min(.1,(nw-(CL||nw))/1000)*(3+(st.wind??10)*.55);CL=nw}
+  if(n>0){const lx=on?X0+f*XW:X0+(((t-s.s+24)%24)/(24-s.s+s.r))*XW,rimc=on?[255,196,140]:[205,218,240],ra=on?.45*(1-gray*.6):.32*night,
+   body=css(mix(mix(BG,hor,.6),[150,165,190],.1+cov*.12),.94),edge=css(mix(hor,[200,210,230],.35),.5);
+   for(let i=0;i<n;i++){const fr=v=>v-Math.floor(v),r=fr(Math.sin(i*12.9898+.5)*43758.5453),r2=fr(Math.sin(i*78.233+1.7)*24634.6345),sp=.6+r*.8,span=W+520,x=((i/n*span+r*90+CX*sp)%span+span)%span-260,
+    y=(half?110:70)+r2*(half?150:150)+cov*20,sc=(.55+r*.5)*(half?.8:1)*(1+cov*.25),sh=CLS[Math.floor(fr(r*91.7+r2*13.3)*CLS.length)],sx=(.8+fr(r2*57.1)*.5)*(fr(r*33.7)<.5?-1:1),pts=sh.map(([dx,dy,rx,ry])=>[dx*sx,dy,rx*Math.abs(sx),ry]);
+    const E=([dx,dy,rx,ry],o=0)=>{c.moveTo(x+(dx+rx)*sc+o,y+dy*sc);c.ellipse(x+dx*sc+o,y+dy*sc,rx*sc,ry*sc,0,0,7)};
+    c.strokeStyle=edge;c.lineWidth=2;c.beginPath();for(const q of pts)E(q);c.stroke();
+    if(ra>.02){const sd=Math.sign(lx-x)||1,a0=sd>0?-1.4:Math.PI+.2,a1=sd>0?-.2:Math.PI+1.4;c.strokeStyle=css(rimc,ra);c.lineWidth=2.6;c.beginPath();
+     for(const[dx,dy,rx,ry]of pts){if(dy>8)continue;c.moveTo(x+dx*sc+Math.cos(a0)*rx*sc,y+dy*sc+Math.sin(a0)*ry*sc);c.ellipse(x+dx*sc,y+dy*sc,rx*sc,ry*sc,0,a0,a1)}c.stroke()}
+    c.fillStyle=body;c.beginPath();for(const q of pts)E(q);c.fill()}}}
  const nl=24-s.s+s.r,mt=((t-s.s+24)%24)/nl;if(mt<1){const e=Math.sin(mt*Math.PI);moon(X0+mt*XW,hz+20-e*300*hs*(half?.72:1),38,dn,cl(night*1.4))}
  if(t>s.r-.25&&t<s.s){const up=cl(Math.min(t-(s.r-.25),s.s-t)/.25),e=Math.sin(f*Math.PI),x=X0+f*XW,y=hz-e*SH+56*(1-up),o=(1-gray*.12)*(.35+.65*up);
   for(const[R,a]of[[420,.26],[150,.42]]){const q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,css(SC,a*o));q.addColorStop(.5,css(SC,a*o*.28));q.addColorStop(1,css(SC,0));c.fillStyle=q;c.fillRect(x-R,y-R,2*R,2*R)}
@@ -430,7 +447,7 @@ function draw(now,real){
  put('under',on?'Zon '+tm(s.r)+' – '+tm(s.s):st.meteor?st.meteor:'Zon op om '+tm(s.r));
  put('natuur',NATUUR[dn.getMonth()*2+(dn.getDate()>15?1:0)]);
  put('clock',String(dn.getHours()).padStart(2,'0')+':'+String(dn.getMinutes()).padStart(2,'0'));put('kmh',''+st.v);put('date',st.date);
- put('temp',st.temp==null?'':st.temp+'°');put('wtxt',st.wtxt);
+ put('temp',st.temp==null?'':st.temp+'°');put('wtxt',st.wtxt);{const w=st.wind,bft=w==null?0:[1,6,12,20,29,39,50,62,75,89,103,118].findIndex(x=>w<x),B=bft<0?12:bft,R=['N','NO','O','ZO','Z','ZW','W','NW'][Math.round(((st.wdir??0)%360)/45)%8];put('wnd',B>=5?`Wind ${B} Bft, ${R}`:'')}
 }
 // Zuinig tekenen, zodat Waze ernaast soepel blijft: hooguit 30 beelden per seconde (24 naast Waze, 15 bij stilstand)
 function loop(now){requestAnimationFrame(loop);
