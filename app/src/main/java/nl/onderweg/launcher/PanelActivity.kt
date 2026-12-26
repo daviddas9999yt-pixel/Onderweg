@@ -143,11 +143,12 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
     var temp by remember { mutableStateOf<Int?>(null) }
     var rain by remember { mutableStateOf<String?>(null) }
     var wcode by remember { mutableStateOf<Int?>(null) }
+    var wind by remember { mutableStateOf<Double?>(null) }
     val hasPos = trip.position != null
     LaunchedEffect(hasPos) {
         while (hasPos) {
             trip.position?.let { p ->
-                fetchWeather(p.latitude, p.longitude)?.let { temp = it.temp ?: temp; rain = it.rain; wcode = it.code }
+                fetchWeather(p.latitude, p.longitude)?.let { temp = it.temp ?: temp; rain = it.rain; wcode = it.code; wind = it.wind }
             }
             delay(10 * 60 * 1000L)
         }
@@ -328,6 +329,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         o.put("temp", temp ?: org.json.JSONObject.NULL)
         val kind = weatherKind(wcode, rain)
         o.put("wx", kind)
+        o.put("wind", wind ?: 10.0) // km/u, voor de bomen die meewaaien
         o.put("wtxt", rain ?: when (kind) { "mist" -> "Mist"; "sneeuw" -> "Sneeuw"; "regen" -> "Lichte regen, straks droog"; else -> if (temp == null) "" else "Blijft droog" })
         o.put("sym", symbol?.name?.uppercase(nl) ?: "")
         o.put("glyph", org.json.JSONArray(symbol?.paths ?: emptyList<String>()))

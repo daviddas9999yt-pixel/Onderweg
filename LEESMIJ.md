@@ -1,5 +1,11 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.5
+- Knoppen: Waze, YouTube, Verbruik, Radio, Alle apps.
+- Oude vormgeving (Klassiek) uit de instellingen.
+- Favorieten bovenaan in Alle apps (ingedrukt houden om toe te voegen of weg te halen).
+- Rijker landschap: zeven boomsoorten, bosranden, verre boompjes, wiegen in de echte wind.
+
 ## Nieuw in versie 4.4
 - Updates bovenaan in Instellingen.
 - Regentekst klopt met het weer ("Lichte regen, straks droog").

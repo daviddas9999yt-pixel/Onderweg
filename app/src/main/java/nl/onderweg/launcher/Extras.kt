@@ -119,7 +119,8 @@ class SettingsPrefs(ctx: Context) {
 
     fun allStyles(): Map<DayPart, LightStyle> = DayPart.entries.associateWith { lightStyle(it) }
 
-    fun theme(): AppTheme = AppTheme.of(sp.getString("thema", null))
+    // De oude "Klassiek"-vormgeving is uit de instellingen gehaald: altijd Levende horizon
+    fun theme(): AppTheme = AppTheme.HORIZON
     fun setTheme(v: AppTheme) = sp.edit().putString("thema", v.key).apply()
 }
 
@@ -332,14 +333,14 @@ private fun get(url: String): String {
     return c.inputStream.bufferedReader().use { it.readText() }
 }
 
-data class Weather(val temp: Int?, val rain: String?, val code: Int? = null)
+data class Weather(val temp: Int?, val rain: String?, val code: Int? = null, val wind: Double? = null)
 
 /** Temperatuur nu, en regen in het komende uur (per kwartier, Open-Meteo). */
 suspend fun fetchWeather(lat: Double, lon: Double): Weather? = withContext(Dispatchers.IO) {
     try {
         val j = JSONObject(get(
             "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
-                "&current=temperature_2m,precipitation,weather_code&minutely_15=precipitation&forecast_minutely_15=6&timezone=auto"
+                "&current=temperature_2m,precipitation,weather_code,wind_speed_10m&minutely_15=precipitation&forecast_minutely_15=6&timezone=auto"
         ))
         val cur = j.getJSONObject("current")
         val temp = cur.getDouble("temperature_2m").roundToInt()
@@ -362,7 +363,8 @@ suspend fun fetchWeather(lat: Double, lon: Double): Weather? = withContext(Dispa
             }
             else -> slots.firstOrNull { it.second >= wet }?.let { "Regen over ${roundQ(it.first)} min" }
         }
-        Weather(temp, rain, if (cur.has("weather_code")) cur.optInt("weather_code") else null)
+        Weather(temp, rain, if (cur.has("weather_code")) cur.optInt("weather_code") else null,
+            if (cur.has("wind_speed_10m")) cur.optDouble("wind_speed_10m") else null)
     } catch (_: Exception) {
         null
     }
