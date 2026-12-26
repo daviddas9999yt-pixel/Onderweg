@@ -104,7 +104,7 @@ function land(l,off,fill,edge){c.beginPath();for(let x=-4;x<=W+4;x+=6){let y=hil
 let LT={x:640,o:.5},WN=10,TK=0;
 // Vervagende boom: eerst los tekenen, dan in één keer doorzichtig neerzetten (anders zie je de lagen door elkaar)
 const OC=document.createElement('canvas');OC.width=720;OC.height=520;const OX=OC.getContext('2d');
-function boomA(a,k,x,y,z,se,ink,leaf,h,snow){if(a<=0)return;if(a>=.99){c.globalAlpha=1;boom(k,x,y,z,se,ink,leaf,h,snow,x);return}
+function boomA(a,k,x,y,z,se,ink,leaf,h,snow,sk=0){if(a<=0)return;if(sk>0){c.save();c.beginPath();c.rect(x-200,y-400,400,400+1);c.clip();boomA(a,k,x,y+sk*80*z,z,se,ink,leaf,h,snow,0);c.restore();return}if(a>=.99){c.globalAlpha=1;boom(k,x,y,z,se,ink,leaf,h,snow,x);return}
  const bw=Math.ceil(150*z),bh=Math.ceil(110*z),m=c;c=OX;OX.setTransform(1,0,0,1,0,0);OX.clearRect(0,0,OC.width,OC.height);OX.setTransform(2,0,0,2,0,0);
  boom(k,bw/2,bh-12,z,se,ink,leaf,h,snow,x);c=m;c.globalAlpha=a;c.drawImage(OC,0,0,bw*2,bh*2,x-bw/2,y-bh+12,bw,bh);c.globalAlpha=1}
 function boom(k,x,y,z,se,ink,leaf,h,snow,px=x){
@@ -162,7 +162,7 @@ function boom(k,x,y,z,se,ink,leaf,h,snow,px=x){
 // Verre boompjes op de achterste heuvels en een bosrand op de middelste
 function verbos(off,l,fill,edge,dens){const step=l===0?12:11;
  c.beginPath();let open=false,lastX=0,lastY=0;
- for(let sx=-10;sx<=W+10;sx+=step){const X=sx+off,e=cl((Math.sin(X*(l===0?.0021:.0013)+(l===0?2:4.5))+Math.sin(X*.00057))*1.1-1.45)*dens*2.2;
+ for(let sx=-10;sx<=W+10;sx+=step){const X=sx+off,e=cl((Math.sin(X*(l===0?.0021:.0013)+(l===0?2:4.5))+Math.sin(X*.00057))*1.1-1.7)*dens*3;
   if(e<=.02){if(open){c.lineTo(lastX,hill(lastX+off,l)+2);c.closePath();open=false}continue}
   const base=hill(sx+off,l)+1,naald=Math.floor(X/900)%2===0,hh=(l===0?13:30)*Math.sqrt(e)*(.6+.4*Math.abs(Math.sin(X*.7)));
   if(!open){c.moveTo(sx,base);open=true}
@@ -174,7 +174,8 @@ function verbos(off,l,fill,edge,dens){const step=l===0?12:11;
 function tree(x,y,z,se,ink,leaf){c.strokeStyle=ink;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y+2);c.lineTo(x,y-32*z);
  if(se==='winter'){for(const[f,a,b]of[[-11,-8,-23],[-14,8,-27],[-20,-6,-33],[-24,5,-36]]){c.moveTo(x,y+f*z);c.lineTo(x+a*z,y+b*z)}c.stroke();return}
  c.stroke();c.fillStyle=leaf[0];c.strokeStyle=leaf[1];c.beginPath();c.ellipse(x,y-30*z,10*z,14*z,0,0,7);c.fill();c.stroke()}
-function moon(x,y,R,date,a){const p=(((date-Date.UTC(2000,0,6,18,14))/864e5+.9)%29.530588)/29.530588,k=Math.cos(p*2*Math.PI),q=c.createRadialGradient(x,y,R*.6,x,y,R*5);
+let MN=null;
+function moon(x,y,R,date,a){MN={x,y,a,t:performance.now()};const p=(((date-Date.UTC(2000,0,6,18,14))/864e5+.9)%29.530588)/29.530588,k=Math.cos(p*2*Math.PI),q=c.createRadialGradient(x,y,R*.6,x,y,R*5);
  q.addColorStop(0,`rgba(190,208,240,${.32*a})`);q.addColorStop(1,'rgba(190,208,240,0)');c.fillStyle=q;c.fillRect(x-R*5,y-R*5,R*10,R*10);
  c.fillStyle=`rgba(36,50,78,${a})`;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.save();c.translate(x,y);if(p>=.5)c.scale(-1,1);
  c.fillStyle=`rgba(226,233,244,${a})`;c.beginPath();c.arc(0,0,R,-Math.PI/2,Math.PI/2);c.ellipse(0,0,Math.abs(k)*R,R,0,Math.PI/2,-Math.PI/2,k>0);c.fill();c.restore()}
@@ -191,7 +192,7 @@ const K={
  haas:{ch:'near',d:16,ok:e=>e.night<.97},
  poes:{ch:'near',d:30,ok:e=>1},egel:{ch:'near',d:34,ok:e=>e.night>.3&&e.se!=='winter'},eekhoorn:{ch:'near',d:14,ok:e=>e.day>.5},das:{ch:'near',d:30,ok:e=>e.night>.6},
  schapen:{ch:'near',d:40,ok:e=>e.day>.5},koeien:{ch:'near',d:40,ok:e=>e.day>.5&&e.se!=='winter'},paard:{ch:'near',d:36,ok:e=>e.day>.4},vlinders:{ch:'near',d:24,ok:e=>e.day>.7&&(e.se==='lente'||e.se==='zomer')&&e.wx==='helder'},
- eenden:{ch:'sky',d:18,ok:e=>e.day>.3},sterrenbeeld:{ch:'sky',d:45,ok:e=>e.night>.9&&e.wx==='helder'},noorderlicht:{ch:'sky',d:70,ok:e=>e.night>.9&&e.wx==='helder'&&(e.se==='winter'||e.se==='herfst')},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
+ eenden:{ch:'sky',d:18,ok:e=>e.day>.3},sterrenbeeld:{ch:'sky',d:45,ok:e=>e.night>.9&&e.wx==='helder'},noorderlicht:{ch:'sky',d:70,ok:e=>e.night>.9&&e.wx==='helder'&&(e.se==='winter'||e.se==='herfst')},kerstman:{ch:'xmas',d:24,ok:e=>kerst()},uil:{ch:'sky',d:16,ok:e=>e.night>.9&&MN&&MN.a>.6&&performance.now()-MN.t<2000},zwanen:{ch:'sky',d:30,ok:e=>e.day>.4},buizerd:{ch:'sky',d:30,ok:e=>e.day>.5&&e.wx!=='regen'},kraaien:{ch:'sky',d:26,ok:e=>e.day>.3},reiger:{ch:'sky',d:26,ok:e=>e.day>.4}};
 // Dieren komen los van de grote verrassingen langs, op willekeurige momenten
 const DIER=new Set(['ganzen','spreeuwen','zwaluwen','ooievaar','uil','vleermuizen','hert','vos','vuurvliegjes','haas','buizerd','kraaien','reiger','poes','egel','eekhoorn','das','schapen','koeien','paard','vlinders','eenden','zwanen']);
 const GRAAS=new Set(['hert','schapen','koeien','paard']);
@@ -244,8 +245,12 @@ const D={
   const q=c.createRadialGradient(x,T,0,x,T,120);q.addColorStop(0,`rgba(255,110,50,${.5*hot})`);q.addColorStop(1,'rgba(255,90,40,0)');c.fillStyle=q;c.fillRect(x-120,T-120,240,240);
   for(let i=0;i<9;i++){const z=((v.k*.085+i/9)%1),R=9+z*34;c.fillStyle=`rgba(${v.day>.5?'196,196,204':'112,118,138'},${.24*(1-z)*Math.min(1,z*6)})`;c.beginPath();c.arc(x+(v.half&&e.u?-1:1)*z*z*(v.half?120:78)+7*Math.sin(i*2+v.k*.5),T-6-z*(v.half?58:88),R,0,7);c.fill()}
   for(let i=0;i<7;i++){const z=(v.k*.42+i*.37)%1,w=(i-3)*13;c.fillStyle=`rgba(255,${150+i*10},80,${(1-z)*hot})`;c.beginPath();c.arc(x+w*z,T-58*z+76*z*z,1.8,0,7);c.fill()}
+  if(e.ub??(e.ub=e.r<.12)){const P=cl(Math.min((g-14)/6,(64-g)/8));if(P>0){
+   const q2=c.createRadialGradient(x,T,0,x,T,260);q2.addColorStop(0,`rgba(255,120,40,${.55*P})`);q2.addColorStop(1,'rgba(255,80,30,0)');c.fillStyle=q2;c.fillRect(x-260,T-260,520,520);
+   for(let i=0;i<14;i++){const z=((v.k*.06+i/14)%1),R=16+z*70;c.fillStyle=`rgba(${v.day>.5?'120,116,120':'70,64,72'},${.34*P*(1-z)*Math.min(1,z*5)})`;c.beginPath();c.arc(x+18*Math.sin(i*1.7+v.k*.3)+z*40,T-20-z*190,R,0,7);c.fill()}
+   for(let i=0;i<34;i++){const sp=.55+(i%5)*.12,z=(v.k*sp+i*.137)%1,w=((i*37)%23-11)*7.5,hgt=110+(i%7)*22;c.fillStyle=`rgba(255,${120+(i%6)*20},${40+(i%3)*30},${(1-z)*P})`;c.beginPath();c.arc(x+w*z,T-hgt*z*2+hgt*z*z*2.1,1.6+(i%3)*.7,0,7);c.fill()}}}
   c.beginPath();c.moveTo(x-250,y);c.quadraticCurveTo(x-72,y-46,x-32,T);c.quadraticCurveTo(x,T+13,x+32,T);c.quadraticCurveTo(x+72,y-46,x+250,y);c.closePath();shape(v);
-  c.strokeStyle=`rgba(255,112,54,${.85*hot})`;c.lineWidth=2.6;c.beginPath();c.moveTo(x-9,T+7);c.bezierCurveTo(x-16,T+36,x+2,T+52,x-13,T+86);c.moveTo(x+13,T+6);c.bezierCurveTo(x+16,T+28,x+31,T+38,x+29,T+62);c.stroke()},
+  c.strokeStyle=`rgba(255,${e.ub?150:112},54,${Math.min(1,.85*hot+(e.ub?.5:0))})`;c.lineWidth=e.ub?3.6:2.6;c.beginPath();c.moveTo(x-9,T+7);c.bezierCurveTo(x-16,T+36,x+2,T+52,x-13,T+86);c.moveTo(x+13,T+6);c.bezierCurveTo(x+16,T+28,x+31,T+38,x+29,T+62);c.stroke()},
  molen(e,a,g,v){if(e.mv)a=1;const x=lx(e,v,v.half?48:215,v.half?588:1075),y=hill(x-dist*.03,0)+6+(1-a)*40;c.globalAlpha=a;poly([[-17,0],[-10,-66],[10,-66],[17,0]],x,y);shape(v,.75);c.beginPath();c.moveTo(x-11,y-66);c.quadraticCurveTo(x,y-86,x+11,y-66);c.closePath();shape(v,.75);
   c.strokeStyle=v.ed(.95);for(let i=0;i<4;i++){const q=v.k*.55+i*Math.PI/2,C=Math.cos(q),Z=Math.sin(q),X=x,Y=y-71;c.lineWidth=2;c.beginPath();c.moveTo(X,Y);c.lineTo(X+C*52,Y+Z*52);c.stroke();c.lineWidth=1;c.beginPath();c.moveTo(X+C*14,Y+Z*14);c.lineTo(X+C*14-Z*9,Y+Z*14+C*9);c.lineTo(X+C*51-Z*9,Y+Z*51+C*9);c.lineTo(X+C*51,Y+Z*51);for(let j=1;j<4;j++){const m=14+j*9.25;c.moveTo(X+C*m,Y+Z*m);c.lineTo(X+C*m-Z*9,Y+Z*m+C*9)}c.stroke()}
   if(v.night>.3){c.fillStyle=`rgba(255,206,128,${v.night})`;c.fillRect(x-3,y-34,6,8)}},
@@ -313,6 +318,12 @@ const D={
  zwanen(e,a,g,v){const q=css([244,244,240],.9*a*v.day);for(let i=0;i<3;i++){const x=-60+g*(W+180)/30-i*58,y=158+e.r*40+i*12+4*Math.sin(g*.6+i),f=Math.sin(v.k*3.2+i);c.strokeStyle=c.fillStyle=q;
   c.beginPath();c.ellipse(x,y,13,4.500,0,0,7);c.fill();c.lineWidth=2.200;c.beginPath();c.moveTo(x+11,y-1);c.lineTo(x+28,y-3);c.stroke();c.fillStyle='rgba(230,140,60,.9)';c.fillRect(x+27,y-4.500,5,2.400);
   c.strokeStyle=q;c.lineWidth=2.800;c.beginPath();c.moveTo(x-3,y-2);c.quadraticCurveTo(x-6,y-18*f-2,x-22,y-26*f);c.moveTo(x+3,y-2);c.quadraticCurveTo(x,y-16*f-2,x-14,y-22*f);c.stroke()}},
+ uil(e,a,g,v){if(!MN)return;const p=g/16,dir=e.r<.5?1:-1,x0=MN.x-dir*(W*.6),x=x0+dir*p*(W*1.2),y=MN.y+10*Math.sin(p*9)+(p-.5)*(p-.5)*120-8,fl=Math.sin(v.k*7),s=v.half?.9:1.15;
+  c.save();c.translate(x,y);c.scale(dir*s,s);c.fillStyle='rgba(18,22,34,.96)';c.beginPath();
+  c.ellipse(0,0,9,7,0,0,7);c.moveTo(6,-5);c.lineTo(9,-11);c.lineTo(11,-4);c.moveTo(2,-5);c.lineTo(3,-11);c.lineTo(6,-5);c.fill();
+  c.beginPath();c.moveTo(-3,-2);c.quadraticCurveTo(-14,-12-14*fl,-30,-6-18*fl);c.quadraticCurveTo(-18,-2,-4,3);c.closePath();c.fill();
+  c.beginPath();c.moveTo(3,-2);c.quadraticCurveTo(14,-14-12*fl,26,-8-16*fl);c.quadraticCurveTo(16,-1,4,3);c.closePath();c.fill();
+  c.beginPath();c.moveTo(-8,2);c.lineTo(-15,6);c.lineTo(-7,5);c.fill();c.restore()},
  kerstman(e,a,g,v){const T=24,p=g/T,x=-300+p*(W+600),y=(v.half?205:128)+26*Math.sin(p*Math.PI*2+e.r*3)-30*Math.sin(p*Math.PI),k=v.k,o=a;
   // glinsterspoor
   for(let i=0;i<34;i++){const q=i/34,tx=x-30-q*260,ty=y+8+18*Math.sin((p*T-q*3)*1.2)*q+q*10,f=(1-q)*o*(.5+.5*Math.sin(k*9+i*1.7));c.fillStyle=`rgba(255,224,150,${f*.8})`;c.beginPath();c.arc(tx,ty,1.2+(1-q)*1.6,0,7);c.fill()}
@@ -395,8 +406,8 @@ function draw(now,real){
  verbos(-dist*.07,1,css(mix([14,24,41],snow?[200,212,228]:[60,96,80],.34)),ed(.3),1);
  run('veld',env);
  const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1,ink=snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',LF=[css(mix(lf,BG,.72)),css(lf,.75),mix(lf,[255,250,235],.5),css(mix(lf,BG,.86))];
- for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;const fa=1; // bomen stromen gewoon achter de auto langs
- {const h=((i*2654435761)>>>0)%9973,zi=Math.floor(i/40),zone=(((zi*7919)>>>0)%4),berg=bergE((x-o2-dist*.07)*.43)>.25,fam=berg?[2]:[[1,0,0,1,5],[3,6,3,5],[4,5,4,2],[2]][zone],k=fam[h%fam.length];if(k===2?h%3===0:h%4===0)boomA(fa,k,x-o2,hill(x-o2-dist*.07,1)+2,z*(k===1?1.45:k===2?1.25:1.1),se,ink,LF,h,snow)}}c.globalAlpha=1;
+ for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;const fa=cl(Math.max(((half?150:420)-X)/(half?45:60),(X-(half?515:880))/(half?45:60))),SK=0; // vervagen bij de neus van de auto, terug bij de achterkant
+ {const h=((i*2654435761)>>>0)%9973,zi=Math.floor(i/40),zone=(((zi*7919)>>>0)%4),berg=bergE((x-o2-dist*.07)*.43)>.25,fam=berg?[2]:[[1,0,0,1,5],[3,6,3,5],[4,5,4,2],[2]][zone],k=fam[h%fam.length];if(k===2?h%6===0:h%8===0)boomA(fa,k,x-o2,hill(x-o2-dist*.07,1)+2,z*(k===1?1.45:k===2?1.25:1.1),se,ink,LF,h,snow,SK)}}c.globalAlpha=1;
  land(2,o2,css(BG),ed(.3));
  run('near',env);
  const mask=c.createLinearGradient(0,468,0,530);mask.addColorStop(0,'rgba(10,18,32,0)');mask.addColorStop(1,'rgba(10,18,32,1)');c.fillStyle=mask;c.fillRect(0,468,W,H);
