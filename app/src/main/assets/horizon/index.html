@@ -159,6 +159,15 @@ function boom(k,x,y,z,se,ink,leaf,h,snow,px=x){
  trunk(2.2,30);
  if(bare){twigs([[0,-11,-8,-23],[0,-14,8,-27],[0,-20,-6,-33],[0,-24,5,-36],[0,-28,0,-40]],1);c.restore();return}
  crown([[0,-32,10,13],[-6,-26,7,7],[6,-27,7,7]]);c.restore()}
+// Bos in de verte: in sommige stukken staat een heel bos op de achterste heuvels; beweegt rustig mee
+function verbos0(off,fill,edge,snow){const L=2600;
+ for(let sx=-20;sx<=W+20;sx+=7){const X=sx+off,zone=Math.floor(X/L),fr=X/L-zone,hz=((zone*2654435761)>>>0)%5;if(hz>1)continue;
+  const e=Math.min(1,Math.sin(fr*Math.PI)*2.2-.25);if(e<=0)continue;
+  const r=((Math.floor(X/7)*2246822519)>>>0)%997/997,base=hill(sx+off,0)+3,hh=(10+r*16)*e,naald=hz===0||(r>.5&&hz===1);
+  c.fillStyle=fill;c.strokeStyle=edge;c.lineWidth=1;c.beginPath();
+  if(naald){c.moveTo(sx-5,base);c.lineTo(sx,base-hh);c.lineTo(sx+5,base);}else{c.moveTo(sx-6,base);c.quadraticCurveTo(sx-7,base-hh*1.1,sx,base-hh);c.quadraticCurveTo(sx+7,base-hh*1.1,sx+6,base)}
+  c.closePath();c.fill();c.stroke();
+  if(snow&&naald){c.strokeStyle='rgba(230,238,248,.55)';c.beginPath();c.moveTo(sx-2,base-hh*.6);c.lineTo(sx,base-hh);c.lineTo(sx+2,base-hh*.6);c.stroke()}}}
 // Verre boompjes op de achterste heuvels en een bosrand op de middelste
 function verbos(off,l,fill,edge,dens){const step=l===0?12:11;
  c.beginPath();let open=false,lastX=0,lastY=0;
@@ -401,13 +410,12 @@ function draw(now,real){
  if((draw.n=(draw.n||0)+1)%30===1||!ground){const sr=$('scr').getBoundingClientRect(),wr=$('wrap').getBoundingClientRect(),hy=half?44:0,f=wr.height/329;
   ground={l:(wr.left-sr.left)/sc+90*f/sc,r:(wr.right-sr.left)/sc-90*f/sc,y:(wr.top-sr.top+380*f)/sc+hy-6,f:f/sc,x0:(wr.left-sr.left)/sc}}
  land(0,-dist*.03,css(mix(mix([18,29,49],hor,.3),[120,140,170],snow?.16:0)),ed(.28));
- verbos(-dist*.03,0,css(mix(mix([18,29,49],hor,.3),[150,175,160],snow?.3:.08)),ed(.2),1);
+ verbos0(-dist*.03,css(mix(mix([18,29,49],hor,.3),snow?[170,186,206]:[52,88,82],.32)),ed(.22),snow);
  land(1,-dist*.07,css(mix([14,24,41],[110,130,160],snow?.13:0)),ed(.36));
- verbos(-dist*.07,1,css(mix([14,24,41],snow?[200,212,228]:[60,96,80],.34)),ed(.3),1);
+ if(false)verbos(-dist*.07,1,css(mix([14,24,41],snow?[200,212,228]:[60,96,80],.34)),ed(.3),1);
  run('veld',env);
- const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1,ink=snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',LF=[css(mix(lf,BG,.72)),css(lf,.75),mix(lf,[255,250,235],.5),css(mix(lf,BG,.86))];
- for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;const fa=cl(Math.max(((half?150:420)-X)/(half?45:60),(X-(half?515:880))/(half?45:60))),SK=0; // vervagen bij de neus van de auto, terug bij de achterkant
- {const h=((i*2654435761)>>>0)%9973,zi=Math.floor(i/40),zone=(((zi*7919)>>>0)%4),berg=bergE((x-o2-dist*.07)*.43)>.25,fam=berg?[2]:[[1,0,0,1,5],[3,6,3,5],[4,5,4,2],[2]][zone],k=fam[h%fam.length];if(k===2?h%6===0:h%8===0)boomA(fa,k,x-o2,hill(x-o2-dist*.07,1)+2,z*(k===1?1.45:k===2?1.25:1.1),se,ink,LF,h,snow,SK)}}c.globalAlpha=1;
+ const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1;
+ for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;c.globalAlpha=cl(Math.max(((half?150:420)-X)/(half?45:60),(X-(half?550:950))/(half?45:60)));if(((i*40503)>>>0)%3)continue;tree(x-o2,hill(x-o2-dist*.07,1)+2,z*.8,se,snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',[css(mix(lf,BG,.72)),css(lf,.75)])}c.globalAlpha=1;
  land(2,o2,css(BG),ed(.3));
  run('near',env);
  const mask=c.createLinearGradient(0,468,0,530);mask.addColorStop(0,'rgba(10,18,32,0)');mask.addColorStop(1,'rgba(10,18,32,1)');c.fillStyle=mask;c.fillRect(0,468,W,H);

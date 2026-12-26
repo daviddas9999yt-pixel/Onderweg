@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 4.8
+- Terug naar de kleine simpele boompjes, vooraan maar af en toe.
+- Echte bossen in de verte op de achterste heuvels, rustig meebewegend.
+- Boompjes komen pas een stuk achter de auto weer tevoorschijn.
+
 ## Nieuw in versie 4.7
 - Nog minder bomen en bosranden.
 - Bomen vervagen bij de neus van de auto en komen bij de achterkant terug.
