@@ -333,6 +333,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         o.put("wx", kind)
         o.put("wind", wind ?: 10.0) // km/u: wolken drijven mee, en vanaf 5 Bft staat de wind in de tekst
         clouds?.let { o.put("clouds", it) }
+        o.put("wolken", ctx.getSharedPreferences("onderweg", android.content.Context.MODE_PRIVATE).getBoolean("wolken", true))
         wdir?.let { o.put("wdir", it) }
         o.put("wtxt", rain ?: when (kind) { "mist" -> "Mist"; "sneeuw" -> "Sneeuw"; "regen" -> "Lichte regen, straks droog"; else -> if (temp == null) "" else "Blijft droog" })
         o.put("sym", symbol?.name?.uppercase(nl) ?: "")

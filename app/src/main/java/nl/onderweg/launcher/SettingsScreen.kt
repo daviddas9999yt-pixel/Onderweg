@@ -86,6 +86,30 @@ fun SettingsScreen(
         }
 
 
+        // Wolken aan of uit
+        Text("LUCHT", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
+        run {
+            val wctx = androidx.compose.ui.platform.LocalContext.current
+            val sp = wctx.getSharedPreferences("onderweg", android.content.Context.MODE_PRIVATE)
+            var wolken by remember { mutableStateOf(sp.getBoolean("wolken", true)) }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .background(C.Card, RoundedCornerShape(d(14)))
+                    .border(1.dp, C.Line, RoundedCornerShape(d(14)))
+                    .clickable { wolken = !wolken; sp.edit().putBoolean("wolken", wolken).apply() }
+                    .padding(horizontal = d(18), vertical = d(14)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(d(3))) {
+                    Text("Wolken", color = C.Text, fontSize = t(19), fontWeight = FontWeight.Medium)
+                    Text(if (wolken) "Wolken drijven mee met het echte weer. Tik om ze uit te zetten." else "Geen wolken, alleen een open lucht. Tik om ze weer aan te zetten.",
+                        color = C.Muted, fontSize = t(14), lineHeight = t(19))
+                }
+                Text(if (wolken) "AAN" else "UIT", color = if (wolken) C.Orange else C.Muted, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
+            }
+        }
+
         // Automatisch starten: na het opstarten van de radio Onderweg zelf weer naar voren halen
         Text("AUTOMATISCH STARTEN", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
         run {
