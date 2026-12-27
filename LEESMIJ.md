@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.1
+- Wolken veel trager, hooguit vijf tegelijk, iets doffer.
+- Lichtkant van de wolken loopt vloeiend over als ze langs de zon schuiven.
+- Automatisch starten: na het opstarten van de radio haalt Onderweg zichzelf naar voren (Instellingen, Automatisch starten, toestaan).
+
 ## Nieuw in versie 5.0
 - Geschilderde wolken (dag: goudrand, nacht: maanlicht), drijven met de echte wind.
 - Dichte dennenbossen als silhouet op de heuvels.

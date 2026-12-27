@@ -86,6 +86,38 @@ fun SettingsScreen(
         }
 
 
+        // Automatisch starten: na het opstarten van de radio Onderweg zelf weer naar voren halen
+        Text("AUTOMATISCH STARTEN", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
+        run {
+            val bctx = androidx.compose.ui.platform.LocalContext.current
+            var mag by remember { mutableStateOf(BootReceiver.allowed(bctx)) }
+            // na terugkomen uit de Android-instellingen even opnieuw kijken
+            androidx.compose.runtime.LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1500); mag = BootReceiver.allowed(bctx) } }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .background(C.Card, RoundedCornerShape(d(14)))
+                    .border(1.dp, C.Line, RoundedCornerShape(d(14)))
+                    .clickable {
+                        try {
+                            bctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                android.net.Uri.parse("package:" + bctx.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } catch (_: Exception) {
+                            Launch.toast(bctx, "Zet in Instellingen bij Apps, Onderweg, \"Weergeven vóór andere apps\" aan")
+                        }
+                    }
+                    .padding(horizontal = d(18), vertical = d(14)),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(d(3))) {
+                    Text(if (mag) "Aan" else "Nog niet toegestaan", color = C.Text, fontSize = t(19), fontWeight = FontWeight.Medium)
+                    Text("Na het opstarten van de radio haalt Onderweg zichzelf naar voren. Daarvoor moet Onderweg \"Weergeven vóór andere apps\" mogen.",
+                        color = C.Muted, fontSize = t(14), lineHeight = t(19))
+                }
+                Text(if (mag) "OK" else "TOESTAAN", color = C.Orange, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
+            }
+        }
+
         Text("GESPLITST SCHERM", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
         val ctx = androidx.compose.ui.platform.LocalContext.current
         val on = remember { SplitService.enabled(ctx) }

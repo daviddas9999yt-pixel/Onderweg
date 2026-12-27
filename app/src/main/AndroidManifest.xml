@@ -7,6 +7,9 @@
     <!-- Alleen voor de diagnosepagina: zien welke auto-apps er op de radio staan -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Na het opstarten van de radio Onderweg zelf weer naar voren halen -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- Nodig om de lijst met apps te tonen en apps te openen (Android 11+) -->
     <queries>
@@ -26,6 +29,17 @@
         android:label="Onderweg"
         android:supportsRtl="false"
         android:theme="@style/Theme.Onderweg">
+
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="nl.onderweg.launcher.TERUG_NAAR_VOREN" />
+            </intent-filter>
+        </receiver>
 
         <!-- Het startscherm (Home). Start meteen het paneel + Waze in gesplitst scherm. -->
         <activity
