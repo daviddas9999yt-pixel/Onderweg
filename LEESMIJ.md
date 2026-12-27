@@ -1,5 +1,9 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.0
+- Geschilderde wolken (dag: goudrand, nacht: maanlicht), drijven met de echte wind.
+- Dichte dennenbossen als silhouet op de heuvels.
+
 ## Nieuw in versie 4.9
 - Regenradar van Buienradar: regen en tekst kloppen met wat er echt valt.
 - Sneeuw: radar + Open-Meteo/temperatuur.
