@@ -415,12 +415,12 @@ function draw(now,real){
  const stv=cl(night*1.5-.4)*(1-gray*.85);if(stv>0)for(const q of stars){if(q[0]>W)continue;c.fillStyle=`rgba(200,214,238,${stv*(.4+.3*Math.sin(k*1.1+q[3]))})`;c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
  if(shoot){const q=(real-shoot)/1300;if(q>1)shoot=null;else{const x=W*.73-q*W*.44,y=70+q*150,z=c.createLinearGradient(x,y,x+160,y-43);z.addColorStop(0,`rgba(255,255,255,${1-q*q})`);z.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=z;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+160,y-43);c.stroke()}}
  // Wolken: geschilderde stapelwolken (dag: goudrand, nacht: zilverrand); zoveel als er echt zijn, drijven met de echte wind
- {const cov=(st.clouds??(gray?80:15))/100,n=Math.round(cov*5);{const nw=performance.now();CX+=Math.min(.1,(nw-(CL||nw))/1000)*(.8+(st.wind??10)*.07);CL=nw}
+ {const cov=(st.clouds??(gray?80:15))/100,n=Math.round(cov*3);{const nw=performance.now();CX+=Math.min(.1,(nw-(CL||nw))/1000)*(.8+(st.wind??10)*.07);CL=nw}
   if(n>0&&st.wolken!==false&&CIM.d[0].complete){const lx=on?X0+f*XW:X0+(((t-s.s+24)%24)/(24-s.s+s.r))*XW,wd=(1-dk)*(1-gray*.55),wn=1-wd;
    for(let i=0;i<n;i++){const fr=v=>v-Math.floor(v),r=fr(Math.sin(i*12.9898+.5)*43758.5453),r2=fr(Math.sin(i*78.233+1.7)*24634.6345),sp=.6+r*.8,span=W+800,x=((i/n*span+r*90+CX*sp)%span+span)%span-400,
     y=(half?150:120)+r2*(half?110:100)+cov*12,k=Math.floor(fr(r*91.7)*5),sc=(.5+r*.35)*(half?.7:1),fl=cl(.5+(lx-x)/320); // lichtkant loopt geleidelijk over als een wolk langs de zon schuift
-    for(const[im,a]of[[CIM.d[k],wd],[CIM.n[k],wn]]){if(a<.02||!im.naturalWidth)continue;const ww=im.naturalWidth*sc,hh=im.naturalHeight*sc;
-     for(const[m,b]of[[1,1-fl],[-1,fl]]){if(b<.02)continue;c.save();c.globalAlpha=a*b*.82;c.translate(x,y);c.scale(m,1);c.drawImage(im,-ww/2,-hh*.75,ww,hh);c.restore()}}}}}
+    for(const[im,a]of[[CIM.d[k],wd],[CIM.n[k],wn]]){if(a<.02||!im.naturalWidth)continue;const ww=im.naturalWidth*sc,hh=im.naturalHeight*sc,zc=.42-.14*Math.exp(-(((lx-x)/170)**2)); // sluier: 'screen' laat alleen het licht van de wolk over, bij zon en maan nog dunner
+     for(const[m,b]of[[1,1-fl],[-1,fl]]){if(b<.02)continue;c.save();c.globalCompositeOperation='screen';c.globalAlpha=a*b*zc;c.translate(x,y);c.scale(m,1);c.drawImage(im,-ww/2,-hh*.75,ww,hh);c.restore()}}}}}
  const nl=24-s.s+s.r,mt=((t-s.s+24)%24)/nl;if(mt<1){const e=Math.sin(mt*Math.PI);moon(X0+mt*XW,hz+20-e*300*hs*(half?.72:1),38,dn,cl(night*1.4))}
  if(t>s.r-.25&&t<s.s){const up=cl(Math.min(t-(s.r-.25),s.s-t)/.25),e=Math.sin(f*Math.PI),x=X0+f*XW,y=hz-e*SH+56*(1-up),o=(1-gray*.12)*(.35+.65*up);
   for(const[R,a]of[[420,.26],[150,.42]]){const q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,css(SC,a*o));q.addColorStop(.5,css(SC,a*o*.28));q.addColorStop(1,css(SC,0));c.fillStyle=q;c.fillRect(x-R,y-R,2*R,2*R)}

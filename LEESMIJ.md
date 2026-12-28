@@ -1,5 +1,9 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.3
+- Zachtere, bijna doorzichtige wolken die opgaan in het licht; bij zon en maan nog dunner.
+- Minder wolken: hooguit drie, en alleen bij een echt bewolkte lucht.
+
 ## Nieuw in versie 5.2
 - Grotere letters, vooral op de knoppen; ook daglicht- en weertekst groter.
 - Wolken aan/uit in Instellingen (blok Lucht).
