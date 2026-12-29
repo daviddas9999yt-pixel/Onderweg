@@ -34,6 +34,22 @@ LANDSCHAPPEN = [
     "Paris seen from very far away, a tiny Eiffel tower on the horizon over fields", "Amsterdam far on the horizon, a few tiny towers over the polder",
     "New Zealand volcanic plateau", "Colombian coffee hills with palm trees", "Moroccan Atlas mountains", "Faroe Islands green slopes",
 ]
+BERGEN = [
+    "majestic snow-capped Alps peaks like the Matterhorn far away, above soft valleys",
+    "Torres del Paine granite towers with snow, Patagonia, above a calm plain",
+    "Himalaya with giant snowy peaks like Everest far on the horizon",
+    "Canadian Rockies with snowy peaks and a turquoise lake",
+    "Dolomites with pale snowy rock towers above green slopes",
+    "Andes with a perfect snow volcano like Cotopaxi over the altiplano",
+    "Mount Fuji, snowy cone, far over quiet hills",
+    "Norwegian snowy mountains around a calm fjord",
+    "Alaska wide snowy mountain range above a river valley",
+    "Kilimanjaro with snowy top far over the savanna",
+    "Pyrenees with snowy ridges in soft evening light",
+    "New Zealand Southern Alps with snowy peaks above a lake",
+    "Karakoram snowy giant peaks like K2, far and calm",
+    "Tatra mountains with snowy ridges above pine forest",
+]
 VOGELS = ["flamingo", "Andean condor", "albatross", "pelican", "grey heron", "white stork", "barn swallow", "red kite",
           "hummingbird", "scarlet macaw", "snowy owl", "bald eagle", "common crane", "spoonbill", "golden eagle", "puffin",
           "kingfisher", "toucan", "osprey", "great egret"]
@@ -170,7 +186,8 @@ def main():
         raise RuntimeError(f"mislukt: {fout}")
 
     if WAT in ("alles", "landschap"):
-        thema = rnd.choice([t for t in LANDSCHAPPEN if t not in gebruikt] or LANDSCHAPPEN)
+        lijst = BERGEN if rnd.random() < .5 else LANDSCHAPPEN   # de helft van de weken: besneeuwde bergen
+        thema = rnd.choice([t for t in lijst if t not in gebruikt] or lijst)
         print("landschap:", thema)
         prompt = (f"{STIJL} A wide panoramic landscape: {thema}. The landscape fills only the lower half; the upper half is pure black. "
                   "Calm and sparse, far horizon, nothing large in the foreground. The left and right edges must continue naturally so the image can repeat seamlessly.")
