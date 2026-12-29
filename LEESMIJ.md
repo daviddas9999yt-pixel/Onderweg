@@ -1,5 +1,13 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.7
+- Elke week vanzelf een nieuw geschilderd landschap en een nieuwe verrassing (via Gemini, uit GitHub).
+- Geschilderde vogels die echt klapperen: valk, arend, raaf, zwaan, ijsvogel, kerkuil en een formatie kraanvogels.
+- Geschilderde luchtballon, zeppelin, vliegmachine, zeilvlieger en 's nachts een kwal.
+- Geen dieren meer op de grond.
+- Natuurtekst elke dag anders.
+- Auto overdag in tinten zonnegeel.
+
 ## Nieuw in versie 5.6
 - Weer de heldere geschilderde wolken (hooguit drie).
 - Altijd een berm achter en onder de wielen: de auto zweeft niet meer.
