@@ -1,5 +1,8 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.5
+- Landschap schuift nu de goede kant op: naar rechts, achter de auto weg.
+
 ## Nieuw in versie 5.4
 - Ritten: geschiedenis met km, tijd en kosten (tik op de auto).
 - Geschilderde landschappen die elke ~15 km rustig wisselen (bergen, polder, heide, Patagonië).
