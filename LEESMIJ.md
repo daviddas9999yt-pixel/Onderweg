@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.4
+- Ritten: geschiedenis met km, tijd en kosten (tik op de auto).
+- Geschilderde landschappen die elke ~15 km rustig wisselen (bergen, polder, heide, Patagonië).
+- Geschilderde maan; de donkere kant heeft de kleur van de lucht.
+
 ## Nieuw in versie 5.3
 - Zachtere, bijna doorzichtige wolken die opgaan in het licht; bij zon en maan nog dunner.
 - Minder wolken: hooguit drie, en alleen bij een echt bewolkte lucht.

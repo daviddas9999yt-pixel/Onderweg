@@ -60,10 +60,13 @@ fun AutoScreen(
             Text("Auto", color = C.Text, fontSize = t(28), fontWeight = FontWeight.Medium)
         }
 
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Canvas(Modifier.fillMaxHeight(0.9f).width(d(240))) {
-                drawCarTopView(doorOpen, lightsOn)
+        Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(.8f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                Canvas(Modifier.fillMaxHeight(0.9f).width(d(200))) {
+                    drawCarTopView(doorOpen, lightsOn)
+                }
             }
+            RittenPanel(Modifier.weight(1.4f).fillMaxHeight())
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(d(12))) {
@@ -156,3 +159,45 @@ private fun DrawScope.drawCarTopView(doorOpen: Boolean, lightsOn: Boolean) {
     }
 }
 
+
+
+/** Ritten: totaal van deze week en deze maand, en de laatste ritten met kosten. */
+@Composable
+private fun RittenPanel(modifier: Modifier) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val ritten = androidx.compose.runtime.remember { Ritten.all(ctx) }
+    val nl = java.util.Locale("nl", "NL")
+    val zone = java.time.ZoneId.systemDefault()
+    val today = java.time.LocalDate.now()
+    val weekStart = today.minusDays((today.dayOfWeek.value - 1).toLong())
+    fun day(r: Ritten.Rit) = java.time.Instant.ofEpochMilli(r.start).atZone(zone).toLocalDate()
+    val week = ritten.filter { !day(it).isBefore(weekStart) }
+    val maand = ritten.filter { day(it).month == today.month && day(it).year == today.year }
+    fun sum(l: List<Ritten.Rit>): String {
+        val km = l.sumOf { it.km }; val eur = l.mapNotNull { it.eur }.sum()
+        return String.format(nl, "%.0f km", km) + (if (eur > 0) String.format(nl, " · €%.2f", eur) else "")
+    }
+    Column(modifier.padding(start = d(12)), verticalArrangement = Arrangement.spacedBy(d(10))) {
+        Text("RITTEN", color = C.Orange, fontSize = t(13), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(d(12))) {
+            Value("Deze week", sum(week), Modifier.weight(1f))
+            Value("Deze maand", sum(maand), Modifier.weight(1f))
+        }
+        if (ritten.isEmpty()) {
+            Text("Nog geen ritten opgeslagen. Na elke rit (een half uur stilstaan) komt hij hier te staan.", color = C.Muted, fontSize = t(16), lineHeight = t(22))
+        } else {
+            val fmt = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM · HH:mm", nl)
+            androidx.compose.foundation.lazy.LazyColumn(verticalArrangement = Arrangement.spacedBy(d(6))) {
+                items(ritten.size.coerceAtMost(60)) { i ->
+                    val r = ritten[i]
+                    Row(Modifier.fillMaxWidth().background(C.Card, androidx.compose.foundation.shape.RoundedCornerShape(d(10))).padding(horizontal = d(14), vertical = d(10)),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(java.time.Instant.ofEpochMilli(r.start).atZone(zone).format(fmt), color = C.Muted, fontSize = t(16), modifier = Modifier.weight(1f))
+                        Text(String.format(nl, "%.1f km · %d min", r.km, r.min) + (r.eur?.let { String.format(nl, " · €%.2f", it) } ?: ""),
+                            color = C.Text, fontSize = t(17))
+                    }
+                }
+            }
+        }
+    }
+}

@@ -211,7 +211,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
     var fuelPrice by remember { mutableStateOf<Double?>(null) }
     LaunchedEffect(Unit) {
         while (true) {
-            fetchFuelPrice()?.let { fuelPrice = it }
+            fetchFuelPrice()?.let { fuelPrice = it; ctx.getSharedPreferences("onderweg", android.content.Context.MODE_PRIVATE).edit().putFloat("brandstofprijs", it.toFloat()).apply() }
             delay(if (fuelPrice == null) 10 * 60 * 1000L else 6 * 60 * 60 * 1000L)
         }
     }

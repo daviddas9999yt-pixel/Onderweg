@@ -43,6 +43,23 @@ class TripTracker(private val ctx: Context) : LocationListener {
     private var last: Location? = null
     private var lastMoveAt = 0L
     private var started = false
+    private val sp = ctx.getSharedPreferences("onderweg", Context.MODE_PRIVATE)
+    private var lastMoveWall = 0L
+    private var tripStartWall = 0L
+    private var lastSave = 0L
+
+    init {
+        // Rit van vóór het uitzetten terughalen; lang geleden? Dan in de geschiedenis zetten.
+        val m = sp.getFloat("rit_m", 0f).toDouble(); val ms = sp.getLong("rit_ms", 0L)
+        val lw = sp.getLong("rit_last", 0L); val st = sp.getLong("rit_start", 0L)
+        if (m > 0 && System.currentTimeMillis() - lw <= RESET_AFTER_MS) {
+            tripMeters = m; movingMs = ms; lastMoveWall = lw; tripStartWall = st
+        } else if (m > 0) {
+            Ritten.add(ctx, st, m, ms); clearSaved()
+        }
+    }
+
+    private fun clearSaved() = sp.edit().remove("rit_m").remove("rit_ms").remove("rit_last").remove("rit_start").apply()
 
     fun hasPermission(): Boolean =
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -79,9 +96,19 @@ class TripTracker(private val ctx: Context) : LocationListener {
 
         if (moving) {
             // Lang stilgestaan? Dan is dit een nieuwe rit.
-            if (lastMoveAt != 0L && now - lastMoveAt > RESET_AFTER_MS) {
+            val wall = System.currentTimeMillis()
+            if (lastMoveWall != 0L && wall - lastMoveWall > RESET_AFTER_MS) {
+                Ritten.add(ctx, tripStartWall, tripMeters, movingMs)
                 tripMeters = 0.0
                 movingMs = 0L
+                tripStartWall = 0L
+            }
+            if (tripStartWall == 0L) tripStartWall = wall
+            lastMoveWall = wall
+            if (wall - lastSave > 20_000L) {
+                lastSave = wall
+                sp.edit().putFloat("rit_m", tripMeters.toFloat()).putLong("rit_ms", movingMs)
+                    .putLong("rit_last", wall).putLong("rit_start", tripStartWall).apply()
             }
             last?.let { prev ->
                 val dist = prev.distanceTo(l)
@@ -99,4 +126,33 @@ class TripTracker(private val ctx: Context) : LocationListener {
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
     override fun onProviderEnabled(provider: String) {}
     override fun onProviderDisabled(provider: String) {}
+}
+
+
+/** Geschiedenis van ritten: datum, km, minuten en geschatte kosten. */
+object Ritten {
+    data class Rit(val start: Long, val km: Double, val min: Int, val eur: Double?)
+
+    private fun sp(ctx: Context) = ctx.getSharedPreferences("onderweg", Context.MODE_PRIVATE)
+
+    fun add(ctx: Context, start: Long, meters: Double, ms: Long) {
+        if (meters < 500) return
+        val price = sp(ctx).getFloat("brandstofprijs", 0f).toDouble().takeIf { it > 0 }
+        val km = meters / 1000.0
+        val o = org.json.JSONObject().put("t", if (start > 0) start else System.currentTimeMillis())
+            .put("km", km).put("min", (ms / 60000L).toInt())
+        price?.let { o.put("eur", km * LITERS_PER_100KM / 100.0 * it) }
+        val arr = runCatching { org.json.JSONArray(sp(ctx).getString("ritten", "[]")) }.getOrElse { org.json.JSONArray() }
+        arr.put(o)
+        val keep = org.json.JSONArray(); val from = maxOf(0, arr.length() - 300)
+        for (i in from until arr.length()) keep.put(arr.get(i))
+        sp(ctx).edit().putString("ritten", keep.toString()).apply()
+    }
+
+    fun all(ctx: Context): List<Rit> {
+        val arr = runCatching { org.json.JSONArray(sp(ctx).getString("ritten", "[]")) }.getOrElse { org.json.JSONArray() }
+        return (0 until arr.length()).map { i -> arr.getJSONObject(i) }.map {
+            Rit(it.optLong("t"), it.optDouble("km"), it.optInt("min"), if (it.has("eur")) it.optDouble("eur") else null)
+        }.reversed()
+    }
 }
