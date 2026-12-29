@@ -201,7 +201,7 @@ def main():
         thema = rnd.choice([t for t in lijst if t not in gebruikt] or lijst)
         print("verrassing:", thema)
         if isvogel:
-            prompt = (f"{STIJL} Three poses of the same {thema} in flight, side by side in one horizontal row with lots of space between them, "
+            prompt = (f"{STIJL} One image showing three animation frames of the exact same individual {thema} in flight, identical species, colors, markings and size in every frame, side by side in one horizontal row with lots of space between them, "
                       "all exactly the same size, all facing right, exact side view: first wings fully up, second wings level and spread, third wings fully down. "
                       "Nothing else in the image.")
             frames, meta = probeer(vogel, prompt, "vogels.jpg", "16:9")
