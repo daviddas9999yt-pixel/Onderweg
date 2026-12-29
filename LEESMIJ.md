@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 5.6
+- Weer de heldere geschilderde wolken (hooguit drie).
+- Altijd een berm achter en onder de wielen: de auto zweeft niet meer.
+- Lichtere lucht, overdag en 's nachts.
+
 ## Nieuw in versie 5.5
 - Landschap schuift nu de goede kant op: naar rechts, achter de auto weg.
 

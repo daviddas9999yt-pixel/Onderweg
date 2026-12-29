@@ -424,8 +424,8 @@ function draw(now,real){
  const f=(t-s.r)/(s.s-s.r),on=f>=0&&f<=1,F=cl(f),key=i=>F<.5?mix(hex(M.o[i]),hex(M.m[i]),F*2):mix(hex(M.m[i]),hex(M.a[i]),(F-.5)*2),dk=cl(Math.max(s.r-t,t-s.s)/.25);
  const SC=key(0);sun=mix(SC,hex(M.n[0]),dk);tint=dk<.5?mix(key(1),[96,128,214],dk*2):mix([96,128,214],hex(M.n[1]),(dk-.5)*2);
  const day=cl((t-s.r+.6)/1.2)*cl((s.s+.6-t)/1.2),noon=on?Math.sin(f*Math.PI):0,gray=wx==='helder'?0:1,night=1-day,BG=[10,18,32];
- const twi=Math.max(Math.exp(-((t-s.r)**2)/.9),Math.exp(-((t-s.s)**2)/.9)),hor=mix(mix([20,33,58],[46,72,104],day),sun,(.12*day+.25*twi)*(1-gray*.65));
- const g=c.createLinearGradient(0,0,0,440);g.addColorStop(0,css(mix(BG,[17,31,54],day*.8)));g.addColorStop(.5,css(mix(BG,hor,.34)));g.addColorStop(1,css(hor));c.fillStyle=g;c.fillRect(0,0,W,H);
+ const twi=Math.max(Math.exp(-((t-s.r)**2)/.9),Math.exp(-((t-s.s)**2)/.9)),hor=mix(mix([24,38,66],[62,94,134],day),sun,(.12*day+.25*twi)*(1-gray*.65));
+ const g=c.createLinearGradient(0,0,0,440);g.addColorStop(0,css(mix([12,21,38],[30,52,88],day*.85)));g.addColorStop(.5,css(mix(BG,hor,.5)));g.addColorStop(1,css(hor));c.fillStyle=g;c.fillRect(0,0,W,H);
  const X0=(half?150:390)*W/W0,XW=(half?430:580)*W/W0,hs=half?.84:1,hz=384,SH={winter:190,lente:250,zomer:300,herfst:250}[se]*hs;
  const stv=cl(night*1.5-.4)*(1-gray*.85);if(stv>0)for(const q of stars){if(q[0]>W)continue;c.fillStyle=`rgba(200,214,238,${stv*(.4+.3*Math.sin(k*1.1+q[3]))})`;c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
  if(shoot){const q=(real-shoot)/1300;if(q>1)shoot=null;else{const x=W*.73-q*W*.44,y=70+q*150,z=c.createLinearGradient(x,y,x+160,y-43);z.addColorStop(0,`rgba(255,255,255,${1-q*q})`);z.addColorStop(1,'rgba(255,255,255,0)');c.strokeStyle=z;c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+160,y-43);c.stroke()}}
@@ -434,8 +434,8 @@ function draw(now,real){
   if(n>0&&st.wolken!==false&&CIM.d[0].complete){const lx=on?X0+f*XW:X0+(((t-s.s+24)%24)/(24-s.s+s.r))*XW,wd=(1-dk)*(1-gray*.55),wn=1-wd;
    for(let i=0;i<n;i++){const fr=v=>v-Math.floor(v),r=fr(Math.sin(i*12.9898+.5)*43758.5453),r2=fr(Math.sin(i*78.233+1.7)*24634.6345),sp=.6+r*.8,span=W+800,x=((i/n*span+r*90+CX*sp)%span+span)%span-400,
     y=(half?150:120)+r2*(half?110:100)+cov*12,k=Math.floor(fr(r*91.7)*5),sc=(.5+r*.35)*(half?.7:1),fl=cl(.5+(lx-x)/320); // lichtkant loopt geleidelijk over als een wolk langs de zon schuift
-    for(const[im,a]of[[CIM.d[k],wd],[CIM.n[k],wn]]){if(a<.02||!im.naturalWidth)continue;const ww=im.naturalWidth*sc,hh=im.naturalHeight*sc,zc=.42-.14*Math.exp(-(((lx-x)/170)**2)); // sluier: 'screen' laat alleen het licht van de wolk over, bij zon en maan nog dunner
-     for(const[m,b]of[[1,1-fl],[-1,fl]]){if(b<.02)continue;c.save();c.globalCompositeOperation='screen';c.globalAlpha=a*b*zc;c.translate(x,y);c.scale(m,1);c.drawImage(im,-ww/2,-hh*.75,ww,hh);c.restore()}}}}}
+    for(const[im,a]of[[CIM.d[k],wd],[CIM.n[k],wn]]){if(a<.02||!im.naturalWidth)continue;const ww=im.naturalWidth*sc,hh=im.naturalHeight*sc;
+     for(const[m,b]of[[1,1-fl],[-1,fl]]){if(b<.02)continue;c.save();c.globalAlpha=a*b*.82;c.translate(x,y);c.scale(m,1);c.drawImage(im,-ww/2,-hh*.75,ww,hh);c.restore()}}}}}
  const nl=24-s.s+s.r,mt=((t-s.s+24)%24)/nl;if(mt<1){const e=Math.sin(mt*Math.PI);moon(X0+mt*XW,hz+20-e*300*hs*(half?.72:1),38,dn,cl(night*1.4))}
  if(t>s.r-.25&&t<s.s){const up=cl(Math.min(t-(s.r-.25),s.s-t)/.25),e=Math.sin(f*Math.PI),x=X0+f*XW,y=hz-e*SH+56*(1-up),o=(1-gray*.12)*(.35+.65*up);
   for(const[R,a]of[[420,.26],[150,.42]]){const q=c.createRadialGradient(x,y,0,x,y,R);q.addColorStop(0,css(SC,a*o));q.addColorStop(.5,css(SC,a*o*.28));q.addColorStop(1,css(SC,0));c.fillStyle=q;c.fillRect(x-R,y-R,2*R,2*R)}
@@ -453,6 +453,11 @@ function draw(now,real){
  run('veld',env);
  const o2=-dist*.16,lf={lente:[232,164,180],zomer:[126,164,132],herfst:[224,126,62],winter:[0,0,0]}[se],i0=Math.floor(o2/150)-1;
  for(let i=i0;i*150<o2+W+150;i++){const j=((i*73)%97+97)%97,x=i*150+j,z=1+j/200,X=x-o2;c.globalAlpha=cl(Math.max(((half?150:420)-X)/(half?45:60),(X-(half?550:950))/(half?45:60)));if(LS[1].im.naturalWidth||((i*40503)>>>0)%3)continue;tree(x-o2,hill(x-o2-dist*.07,1)+2,z*.8,se,snow?'rgba(220,230,244,.6)':'rgba(166,178,198,.55)',[css(mix(lf,BG,.72)),css(lf,.75)])}c.globalAlpha=1;
+ {// berm: altijd een strook land achter en onder de wielen, zodat de auto nooit zweeft
+ const gy=ground.y,ob=-dist*.12,bt=x=>gy-34+5*Math.sin((x-ob)/97)+3*Math.sin((x-ob)/41+1.3);
+ const gr=c.createLinearGradient(0,gy-44,0,gy+10);gr.addColorStop(0,css(mix([16,26,44],BG,.2),0));gr.addColorStop(.25,css(mix([16,26,44],BG,.2),.92));gr.addColorStop(1,css(BG,1));
+ c.fillStyle=gr;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8)c.lineTo(x,bt(x)-6);c.lineTo(W,H);c.fill();
+ c.strokeStyle=ed(.16);c.lineWidth=1.2;c.beginPath();for(let x=0;x<=W;x+=8)x?c.lineTo(x,bt(x)):c.moveTo(x,bt(x));c.stroke()}
  land(2,o2,css(BG),ed(.3));
  run('near',env);
  const mask=c.createLinearGradient(0,468,0,530);mask.addColorStop(0,'rgba(10,18,32,0)');mask.addColorStop(1,'rgba(10,18,32,1)');c.fillStyle=mask;c.fillRect(0,468,W,H);
