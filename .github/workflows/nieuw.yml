@@ -1,7 +1,7 @@
 name: Nieuw landschap en verrassing
 on:
   schedule:
-    - cron: '17 4 * * 1'   # elke maandagochtend
+    - cron: '17 4 * * *'   # elke ochtend; het script maakt na de eerste week alleen op maandag iets
   workflow_dispatch:
     inputs:
       wat:

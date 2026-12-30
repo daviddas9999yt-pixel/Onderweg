@@ -171,7 +171,11 @@ def main():
     if not KEY: sys.exit("GEMINI_API_KEY ontbreekt")
     man = json.load(open(os.path.join(EXTRA, "manifest.json")))
     rnd = random.Random()
-    week = datetime.date.today().strftime("%G-w%V") + ("-" + str(int(time.time()) % 10000) if os.environ.get("HANDMATIG") else "")
+    vandaag = datetime.date.today()
+    # eerste week: elke dag iets nieuws, daarna alleen op maandag
+    if not os.environ.get("HANDMATIG") and vandaag > datetime.date(2027, 1, 6) and vandaag.weekday() != 0:
+        print("vandaag niets nieuws (alleen op maandag)"); return
+    week = vandaag.strftime("%Y-%m-%d") + ("-" + str(int(time.time()) % 10000) if os.environ.get("HANDMATIG") else "")
     ms = models(); gedaan = []
     gebruikt = {x.get("thema") for x in man["landschappen"] + man["verrassingen"]}
 
