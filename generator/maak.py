@@ -34,6 +34,22 @@ LANDSCHAPPEN = [
     "Paris seen from very far away, a tiny Eiffel tower on the horizon over fields", "Amsterdam far on the horizon, a few tiny towers over the polder",
     "New Zealand volcanic plateau", "Colombian coffee hills with palm trees", "Moroccan Atlas mountains", "Faroe Islands green slopes",
 ]
+BIJZONDER = [
+    "the pyramids of Giza far on the horizon over calm desert dunes",
+    "a volcano erupting far away, glowing orange lava and a soft plume of smoke, over dark plains",
+    "Machu Picchu on its green mountain ridge above the clouds",
+    "Uluru, the great red rock, alone on a wide flat plain",
+    "Stonehenge on a quiet grassy plain",
+    "Angkor Wat temple towers far away above a calm forest",
+    "the Great Wall of China winding over soft hills",
+    "a lighthouse on a rocky coast with calm sea",
+    "Mont Saint-Michel far away on the flat tidal sand",
+    "Easter Island moai statues on a grassy hill by the sea",
+    "a geyser erupting in Iceland, steam over a dark plain",
+    "the Taj Mahal far away over calm gardens and water",
+    "Petra-like rose rock cliffs in a quiet desert valley",
+    "Cappadocia fairy chimneys with a few hot air balloons far away",
+]
 BERGEN = [
     "majestic snow-capped Alps peaks like the Matterhorn far away, above soft valleys",
     "Torres del Paine granite towers with snow, Patagonia, above a calm plain",
@@ -190,7 +206,8 @@ def main():
         raise RuntimeError(f"mislukt: {fout}")
 
     if WAT in ("alles", "landschap"):
-        lijst = BERGEN if rnd.random() < .5 else LANDSCHAPPEN   # de helft van de weken: besneeuwde bergen
+        r = rnd.random()   # bergen met sneeuw, een bijzondere plek, of een ander mooi landschap
+        lijst = BERGEN if r < .4 else BIJZONDER if r < .7 else LANDSCHAPPEN
         thema = rnd.choice([t for t in lijst if t not in gebruikt] or lijst)
         print("landschap:", thema)
         prompt = (f"{STIJL} A wide panoramic landscape: {thema}. The landscape fills only the lower half; the upper half is pure black. "
