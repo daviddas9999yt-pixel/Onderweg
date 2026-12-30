@@ -5,6 +5,11 @@
 - Scan de QR-code met je telefoon en kies je foto's van de pomp en de kilometerstand; Gemini leest de getallen. De Gemini-sleutel plak je één keer op die pagina en blijft op de radio. Zelf invullen kan ook.
 - Echt verbruik van volle tank tot volle tank; ritkosten rekenen met jouw verbruik en de prijs die je echt betaalde.
 
+## Nieuw in versie 5.8
+- De zon gaat onder waar het geschilderde land echt begint, niet meer te vroeg.
+- Oude getekende vogels en simpele getekende dingen (vulkaan, molen, toren, bergjes) weg.
+- Tekst heeft een zachte schaduw, beter leesbaar voor de wolken.
+
 ## Nieuw in versie 5.7
 - Elke week vanzelf een nieuw geschilderd landschap en een nieuwe verrassing (via Gemini, uit GitHub).
 - Geschilderde vogels die echt klapperen: valk, arend, raaf, zwaan, ijsvogel, kerkuil en een formatie kraanvogels.
