@@ -1,6 +1,6 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
-## Nieuw in de volgende versie
+## Nieuw in versie 5.8
 - Tankbeurten: Verbruik (op het startscherm en op de Auto-pagina) opent je eigen overzicht in plaats van Fuelio.
 - Scan de QR-code met je telefoon en kies je foto's van de pomp en de kilometerstand; Gemini leest de getallen. De Gemini-sleutel plak je één keer op die pagina en blijft op de radio. Zelf invullen kan ook.
 - Echt verbruik van volle tank tot volle tank; ritkosten rekenen met jouw verbruik en de prijs die je echt betaalde.
