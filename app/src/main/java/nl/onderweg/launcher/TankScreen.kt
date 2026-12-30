@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -150,6 +151,7 @@ private fun BeurtForm(
     onBewaar: (Beurt) -> Unit, onWis: () -> Unit, onBack: () -> Unit,
 ) {
     fun kaal(v: Double?) = v?.let { String.format(nl, "%.2f", it) } ?: ""
+    val ctx = LocalContext.current.applicationContext
     var liters by remember { mutableStateOf(kaal(oud?.liters)) }
     var bedrag by remember { mutableStateOf(kaal(oud?.eur)) }
     var stand by remember { mutableStateOf(oud?.stand?.toString() ?: "") }
@@ -171,29 +173,33 @@ private fun BeurtForm(
         DisposableEffect(ip) {
             val o = ip?.let { a ->
                 try {
-                    FotoOntvanger(a) { soort, foto ->
-                        val tekst = FotoTekst.lees(foto) ?: throw IllegalArgumentException("geen foto")
-                        if (soort == "km") {
-                            val k = FotoLezer.stand(tekst, vorige, verwacht)
-                            hoofd.post { if (k != null) stand = "$k"; status = if (k != null) "Kilometerstand gelezen. Klopt hij?" else "Kilometerstand niet gevonden" }
-                            if (k != null) "Gelezen: $k km. Controleer het op de radio." else "Niet gevonden. Probeer het dichterbij, of vul het in op de radio."
-                        } else {
-                            val b = FotoLezer.bon(tekst)
-                            hoofd.post {
-                                b.liters?.let { liters = kaal(it) }
-                                b.eur?.let { bedrag = kaal(it) }
-                                status = when {
-                                    b.liters != null && b.eur != null -> "Pomp gelezen. Klopt het?"
-                                    b.liters == null && b.eur == null -> "Pomp niet leesbaar"
-                                    else -> "Pomp deels gelezen, vul aan"
-                                }
-                            }
-                            when {
-                                b.liters != null && b.eur != null -> "Gelezen: ${kaal(b.liters)} liter, €${kaal(b.eur)}. Controleer het op de radio."
-                                b.liters == null && b.eur == null -> "Niet leesbaar. Probeer het rechter en dichterbij."
-                                else -> "Deels gelezen. Vul de rest aan op de radio."
-                            }
+                    FotoOntvanger(
+                        a,
+                        heeftSleutel = { Sleutel.lees(ctx) != null },
+                        opSleutel = { s ->
+                            try {
+                                if (GeminiLezer(s).klopt()) { Sleutel.bewaar(ctx, s); "Bewaard. Je kunt nu foto's sturen." }
+                                else "Deze sleutel werkt niet"
+                            } catch (_: java.io.IOException) { "Geen internet op de radio, probeer het straks opnieuw" }
+                        },
+                    ) { foto ->
+                        val (g, extra) = FotoTekst.cijfers(ctx, foto, vorige, verwacht)
+                        val b = g.bon
+                        val k = g.stand
+                        val (kort, lang) = when {
+                            k != null && vorige != null && k < vorige -> "Kilometerstand niet goed gelezen" to "Ik las $k km, maar dat is lager dan de vorige stand. Vul hem in op de radio."
+                            k != null -> "Kilometerstand gelezen. Klopt hij?" to "Kilometerstand: $k. Controleer het op de radio."
+                            b?.liters != null && b.eur != null -> "Pomp gelezen. Klopt het?" to "Pomp: ${kaal(b.liters)} liter, €${kaal(b.eur)}. Controleer het op de radio."
+                            b?.liters != null || b?.eur != null -> "Pomp deels gelezen, vul aan" to "Pomp deels gelezen. Vul de rest aan op de radio."
+                            else -> "Foto niet leesbaar" to "Niet leesbaar. Probeer een foto recht ervoor en dichterbij."
                         }
+                        hoofd.post {
+                            if (k != null && (vorige == null || k >= vorige)) stand = "$k"
+                            b?.liters?.let { liters = kaal(it) }
+                            b?.eur?.let { bedrag = kaal(it) }
+                            status = kort
+                        }
+                        lang + extra
                     }.also { it.start() }
                 } catch (_: Exception) { null }
             }
@@ -246,7 +252,7 @@ private fun BeurtForm(
                     a != null -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(d(12))) {
                         val qr = remember(a) { qrCode(a).asImageBitmap() }
                         Image(qr, contentDescription = "QR-code voor je telefoon", modifier = Modifier.size(d(250)).clip(RoundedCornerShape(d(14))))
-                        Text("Scan met je telefoon en maak een foto van de pomp en je kilometerstand. Zelf invullen kan ook: tik op een veld.",
+                        Text("Scan met je telefoon en kies je foto's van de pomp en de kilometerstand. Zelf invullen kan ook: tik op een veld.",
                             color = C.Muted, fontSize = t(16), lineHeight = t(22))
                     }
                     else -> Text("De radio zit nog niet op de hotspot van je telefoon. Zodra dat zo is, komt hier een QR-code. Zelf invullen kan ook: tik op een veld.",

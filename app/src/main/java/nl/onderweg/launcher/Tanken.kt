@@ -48,8 +48,26 @@ object Tanken {
         l.maxByOrNull { it.t }?.takeIf { System.currentTimeMillis() - it.t < 60L * 24 * 60 * 60 * 1000 }?.prijs?.takeIf { it > 0 }
 }
 
-/** Leest tekst uit een foto, op de radio zelf. Aanroepen buiten de hoofdthread. */
+/** De Gemini-sleutel: alleen op deze radio, en niet in Android-back-ups. */
+object Sleutel {
+    private fun bestand(ctx: Context) = java.io.File(ctx.noBackupFilesDir, "gemini")
+    fun lees(ctx: Context): String? = try { bestand(ctx).readText().trim().ifEmpty { null } } catch (_: Exception) { null }
+    fun bewaar(ctx: Context, s: String) = bestand(ctx).writeText(s)
+}
+
+/** Leest de cijfers uit een foto. Aanroepen buiten de hoofdthread. */
 object FotoTekst {
+    /** Eerst Gemini; zonder sleutel of internet de herkenning op de radio zelf. Tweede waarde: uitleg voor op de telefoon. */
+    fun cijfers(ctx: Context, foto: ByteArray, vorige: Int?, verwacht: Int?): Pair<Gelezen, String> {
+        val s = Sleutel.lees(ctx)
+        val uitleg = if (s == null) " (Zonder Gemini gelezen: er is nog geen sleutel.)" else try {
+            return GeminiLezer(s).lees(foto) to ""
+        } catch (_: SleutelFout) { " (Zonder Gemini gelezen: de sleutel werkt niet meer.)" }
+        catch (_: java.io.IOException) { " (Zonder Gemini gelezen: geen verbinding.)" }
+        val tekst = lees(foto) ?: throw IllegalArgumentException("geen foto")
+        return FotoLezer.gok(tekst, vorige, verwacht) to uitleg
+    }
+
     fun lees(foto: ByteArray): String? {
         val maat = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(foto, 0, foto.size, maat)

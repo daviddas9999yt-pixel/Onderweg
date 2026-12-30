@@ -14,9 +14,14 @@ import kotlin.concurrent.thread
  * - Elke keer een nieuwe geheime code in het adres (die staat in de QR-code).
  * - De eerste telefoon die de pagina opent, is de enige die daarna nog mag sturen.
  * - Foto's blijven in het geheugen en worden nergens opgeslagen.
- * [opFoto] krijgt "pomp" of "km" en de foto, en geeft de tekst terug die op de telefoon verschijnt.
+ * [opFoto] en [opSleutel] geven de tekst terug die op de telefoon verschijnt.
  */
-class FotoOntvanger(private val ip: InetAddress, private val opFoto: (String, ByteArray) -> String) {
+class FotoOntvanger(
+    private val ip: InetAddress,
+    private val heeftSleutel: () -> Boolean,
+    private val opSleutel: (String) -> String,
+    private val opFoto: (ByteArray) -> String,
+) {
 
     private val code = ByteArray(16).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
     private val server = ServerSocket(0, 8, ip)
@@ -63,8 +68,8 @@ class FotoOntvanger(private val ip: InetAddress, private val opFoto: (String, By
         if (dicht || !mag(s.inetAddress)) return stuur(s, 403, "Deze code is al in gebruik op een andere telefoon")
 
         when {
-            eerste[0] == "GET" && pad == "/$code" -> stuur(s, 200, PAGINA, "text/html")
-            eerste[0] == "POST" && (pad == "/$code/pomp" || pad == "/$code/km") -> {
+            eerste[0] == "GET" && pad == "/$code" -> stuur(s, 200, PAGINA.replace("@OPEN@", if (heeftSleutel()) "" else " open"), "text/html")
+            eerste[0] == "POST" && (pad == "/$code/foto" || pad == "/$code/sleutel") -> {
                 if (lengte !in 1..MAX_BYTES) return stuur(s, 413, "Deze foto is te groot")
                 val foto = ByteArray(lengte)
                 var n = 0
@@ -73,8 +78,8 @@ class FotoOntvanger(private val ip: InetAddress, private val opFoto: (String, By
                     if (r < 0) return
                     n += r
                 }
-                val antwoord = try { opFoto(pad.substringAfterLast('/'), foto) } catch (_: Throwable) { null }
-                if (antwoord != null) stuur(s, 200, antwoord) else stuur(s, 500, "Lezen lukte niet. Vul het in op de radio.")
+                val antwoord = try { if (pad.endsWith("/foto")) opFoto(foto) else opSleutel(String(foto).trim()) } catch (_: Throwable) { null }
+                if (antwoord != null) stuur(s, 200, antwoord) else stuur(s, 500, "Dat lukte niet. Vul het in op de radio.")
             }
             else -> stuur(s, 404, "Niet gevonden")
         }
@@ -121,23 +126,27 @@ section{background:#111c2e;border:1px solid #1d2b42;border-radius:16px;padding:1
 h2{font-size:18px;font-weight:600;margin:0}p{margin:4px 0 14px;color:#a6b2c6;font-size:16px}
 label{display:block;text-align:center;border-radius:12px;padding:15px;border:1px solid #e0a86e;color:#e0a86e;margin-top:10px}
 label.v{background:#e0a86e;color:#0a1220;font-weight:600}label:focus-within{outline:3px solid #efe3cc;outline-offset:2px}
-input{position:absolute;opacity:0;width:1px;height:1px}output{display:block;margin-top:12px}output:empty{display:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+details{padding:0 4px}summary{color:#a6b2c6;padding:12px 0}form{display:flex;gap:10px}#sl{flex:1;min-width:0;font:inherit;padding:13px;border-radius:12px;border:1px solid #1d2b42;background:#111c2e;color:#f3eee4}
+button{font:inherit;padding:13px 18px;border-radius:12px;border:1px solid #e0a86e;background:none;color:#e0a86e}output{display:block;margin-top:12px}output:empty{display:none}
 </style></head><body><main><h1>Tankbeurt</h1>
-<section><h2>1. Pomp</h2><p>Recht ervoor, met bedrag, liters en literprijs in beeld</p>
-<label class="v">Maak foto<input type="file" accept="image/*" capture="environment" data-k="pomp"></label>
-<label>Kies uit galerij<input type="file" accept="image/*" data-k="pomp"></label><output aria-live="polite"></output></section>
-<section><h2>2. Kilometerstand</h2><p>Dichtbij, met de totaalstand in beeld en niet de dagteller</p>
-<label class="v">Maak foto<input type="file" accept="image/*" capture="environment" data-k="km"></label>
-<label>Kies uit galerij<input type="file" accept="image/*" data-k="km"></label><output aria-live="polite"></output></section>
+<section><h2>Pomp en kilometerstand</h2><p>Kies ze gerust samen. De radio ziet zelf welke wat is.</p>
+<label class="v">Kies uit je foto's<input type="file" accept="image/*" multiple></label>
+<label>Maak foto<input type="file" accept="image/*" capture="environment"></label><div id="uit" aria-live="polite"></div></section>
+<details@OPEN@><summary>Gemini-sleutel</summary><p>Eén keer plakken. Hij blijft op de radio.</p>
+<form><input id="sl" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini-sleutel"><button>Bewaren</button></form>
+<output aria-live="polite"></output></details>
 </main><script>
 async function klein(f){try{const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();
 const s=Math.min(1,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
 c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
 URL.revokeObjectURL(u);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.9))}catch(e){return f}}
-document.querySelectorAll('input').forEach(n=>n.addEventListener('change',async()=>{const f=n.files[0];if(!f)return;
-const o=n.closest('section').querySelector('output');o.textContent='Bezig met lezen…';
-try{const r=await fetch(location.pathname+'/'+n.dataset.k,{method:'POST',body:await klein(f)});o.textContent=await r.text()}
-catch(e){o.textContent='Geen verbinding met de radio. Staat het tankscherm nog open?'}n.value=''}));
+async function stuur(p,b,o){try{const r=await fetch(location.pathname+p,{method:'POST',body:b});o.textContent=await r.text();return r.ok}
+catch(e){o.textContent='Geen verbinding met de radio. Staat het tankscherm nog open?'}}
+document.querySelectorAll('input[type=file]').forEach(n=>n.addEventListener('change',async()=>{const l=[...n.files].slice(0,4);n.value='';
+const u=document.getElementById('uit');u.textContent='';for(const f of l){const o=document.createElement('output');o.textContent='Bezig met lezen…';u.append(o);await stuur('/foto',await klein(f),o)}}));
+document.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const k=document.getElementById('sl'),v=k.value.trim();if(!v)return;
+const o=document.querySelector('details output');o.textContent='Even controleren…';if(await stuur('/sleutel',v,o))k.value=''});
 </script></body></html>"""
     }
 }

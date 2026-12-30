@@ -105,6 +105,21 @@ object FotoLezer {
         return pomp(s) ?: Bon(liters, eur)
     }
 
+    /** Klopt liters × literprijs niet met het bedrag, dan is er een cijfer verkeerd gelezen: liever niets invullen. */
+    fun controle(l: Double?, p: Double?, e: Double?): Bon {
+        val fout = l != null && p != null && e != null && abs(l * p - e) > 0.03 + l * 0.0006
+        return if (fout) Bon(null, null) else Bon(l?.takeIf { it in 0.5..120.0 }, e?.takeIf { it in 0.5..350.0 })
+    }
+
+    /** Zonder Gemini: zelf uitzoeken of het een pomp of een kilometerstand is. */
+    fun gok(tekst: String, vorige: Int?, verwacht: Int?): Gelezen {
+        if (vorige != null) stand(tekst, vorige, verwacht)?.let { return Gelezen(stand = it) }
+        val b = bon(tekst)
+        if (b.liters != null && b.eur != null) return Gelezen(bon = b)
+        stand(tekst, vorige, verwacht)?.let { return Gelezen(stand = it) }
+        return if (b.liters != null || b.eur != null) Gelezen(bon = b) else Gelezen()
+    }
+
     private val cijfers = Regex("""(?<![\d.,:])(\d{1,3}[.,]\d{2,3}|\d{3,5})(?![\d:]|[.,]\d)""")
 
     /**
