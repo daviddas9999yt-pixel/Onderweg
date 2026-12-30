@@ -25,7 +25,27 @@ fun eenOp(per100: Double): String = String.format(nl, "1 op %.1f", 100 / per100)
 object Tanken {
     private fun sp(ctx: Context) = ctx.getSharedPreferences("onderweg", Context.MODE_PRIVATE)
 
+    /** Eén keer: de oude tankbeurten uit Fuelio erbij zetten (assets/fuelio.json). Dubbele (zelfde dag en stand) worden overgeslagen. */
+    private fun fuelio(ctx: Context) {
+        val p = sp(ctx)
+        if (p.getBoolean("fuelio_1", false)) return
+        try {
+            val nu = JSONArray(p.getString("tankbeurten", "[]"))
+            val f = JSONArray(ctx.assets.open("fuelio.json").bufferedReader().readText())
+            val bestaand = (0 until nu.length()).map { nu.getJSONObject(it) }
+            for (i in 0 until f.length()) {
+                val o = f.getJSONObject(i)
+                val dubbel = bestaand.any { Math.abs(it.getLong("t") - o.getLong("t")) < 36L * 3600 * 1000 ||
+                    (it.has("km") && it.getInt("km") == o.getInt("km")) }
+                if (!dubbel) nu.put(JSONObject().put("t", o.getLong("t")).put("l", o.getDouble("l")).put("eur", o.getDouble("eur"))
+                    .put("km", o.getInt("km")).put("vol", o.getBoolean("vol")).put("teller", 0L))
+            }
+            p.edit().putString("tankbeurten", nu.toString()).putBoolean("fuelio_1", true).apply()
+        } catch (_: Exception) { p.edit().putBoolean("fuelio_1", true).apply() }
+    }
+
     fun alle(ctx: Context): List<Beurt> = try {
+        fuelio(ctx)
         val a = JSONArray(sp(ctx).getString("tankbeurten", "[]"))
         (0 until a.length()).map { a.getJSONObject(it) }.map {
             Beurt(it.getLong("t"), it.getDouble("l"), it.getDouble("eur"), if (it.has("km")) it.getInt("km") else null,
