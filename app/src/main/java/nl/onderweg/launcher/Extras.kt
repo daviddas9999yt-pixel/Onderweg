@@ -471,5 +471,5 @@ suspend fun fetchFuelPrice(): Double? = withContext(Dispatchers.IO) {
     }
 }
 
-/** Jouw verbruik: 1 op 15, dus 6,7 liter per 100 km. */
+/** Schatting (1 op 15) tot er twee volle tankbeurten zijn; daarna telt je echte verbruik. */
 const val LITERS_PER_100KM = 100.0 / 15.0

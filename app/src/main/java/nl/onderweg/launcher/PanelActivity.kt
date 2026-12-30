@@ -107,6 +107,7 @@ class PanelActivity : ComponentActivity() {
 private sealed interface Screen {
     data object Panel : Screen
     data object Auto : Screen
+    data object Tanken : Screen
     data class Apps(val pickFor: Slot?) : Screen
     data object Inspiratie : Screen
     data object Diagnose : Screen
@@ -227,7 +228,10 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
     val lat = trip.position?.latitude ?: 52.09
     val lon = trip.position?.longitude ?: 5.12
     val tint = dayTint(now, lat, lon)
-    val cost = fuelPrice?.let { km * LITERS_PER_100KM / 100.0 * it }
+    var beurten by remember { mutableStateOf(Tanken.alle(ctx)) }
+    val per100 = remember(beurten) { TankLogica.per100(beurten) }
+    val literprijs = Tanken.prijs(beurten) ?: fuelPrice
+    val cost = literprijs?.let { km * (per100 ?: LITERS_PER_100KM) / 100.0 * it }
     val tripUnit = "km · $minutes min" + (cost?.let { " · " + String.format(nl, "€%.2f", it) } ?: "")
     val meteor = meteorTonight(now)
     val moon = moonPhase(now)
@@ -255,7 +259,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         }
         when (slot) {
             Slot.YOUTUBE -> if (!Launch.youtube(ctx)) Launch.toast(ctx, "Geen browser gevonden")
-            Slot.VERBRUIK -> if (!Launch.app(ctx, Pkg.FUELIO)) Launch.toast(ctx, "Fuelio niet gevonden")
+            Slot.VERBRUIK -> screen = Screen.Tanken
             Slot.AUTO -> screen = Screen.Auto
             Slot.APPS -> screen = Screen.Apps(null)
         }
@@ -443,7 +447,19 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
                 onBack = { screen = Screen.Panel },
             )
 
-            Screen.Auto -> AutoScreen(outsideTemp = temp, onBack = { screen = Screen.Panel })
+            Screen.Auto -> AutoScreen(
+                outsideTemp = temp,
+                per100 = per100,
+                onVerbruik = { screen = Screen.Tanken },
+                onBack = { screen = Screen.Panel },
+            )
+
+            Screen.Tanken -> TankScreen(
+                beurten = beurten,
+                teller = { trip.tellerMeters.toLong() },
+                onWijzig = { Tanken.bewaar(ctx, it); beurten = it },
+                onBack = { screen = Screen.Panel },
+            )
 
             is Screen.Apps -> AppsScreen(
                 pickFor = s.pickFor,

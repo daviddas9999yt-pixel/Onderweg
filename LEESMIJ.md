@@ -1,5 +1,10 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in de volgende versie
+- Tankbeurten: Verbruik (op het startscherm en op de Auto-pagina) opent je eigen overzicht in plaats van Fuelio.
+- Scan de QR-code met je telefoon en maak een foto van de bon; de radio leest liters en bedrag. Zelf invullen kan ook.
+- Echt verbruik van volle tank tot volle tank; ritkosten rekenen met jouw verbruik en de prijs op je bon.
+
 ## Nieuw in versie 5.7
 - Elke week vanzelf een nieuw geschilderd landschap en een nieuwe verrassing (via Gemini, uit GitHub).
 - Geschilderde vogels die echt klapperen: valk, arend, raaf, zwaan, ijsvogel, kerkuil en een formatie kraanvogels.

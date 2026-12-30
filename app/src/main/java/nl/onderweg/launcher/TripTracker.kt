@@ -40,6 +40,10 @@ class TripTracker(private val ctx: Context) : LocationListener {
     var position by mutableStateOf<Location?>(null)
         private set
 
+    /** Alle meters die de radio ooit telde; hiermee rekent de tankpagina als er geen kilometerstand is. */
+    var tellerMeters = 0.0
+        private set
+
     private var last: Location? = null
     private var lastMoveAt = 0L
     private var started = false
@@ -49,6 +53,7 @@ class TripTracker(private val ctx: Context) : LocationListener {
     private var lastSave = 0L
 
     init {
+        tellerMeters = sp.getLong("teller_m", 0L).toDouble()
         // Rit van vóór het uitzetten terughalen; lang geleden? Dan in de geschiedenis zetten.
         val m = sp.getFloat("rit_m", 0f).toDouble(); val ms = sp.getLong("rit_ms", 0L)
         val lw = sp.getLong("rit_last", 0L); val st = sp.getLong("rit_start", 0L)
@@ -108,12 +113,13 @@ class TripTracker(private val ctx: Context) : LocationListener {
             if (wall - lastSave > 20_000L) {
                 lastSave = wall
                 sp.edit().putFloat("rit_m", tripMeters.toFloat()).putLong("rit_ms", movingMs)
+                    .putLong("teller_m", tellerMeters.toLong())
                     .putLong("rit_last", wall).putLong("rit_start", tripStartWall).apply()
             }
             last?.let { prev ->
                 val dist = prev.distanceTo(l)
                 val dt = (l.elapsedRealtimeNanos - prev.elapsedRealtimeNanos) / 1_000_000L
-                if (l.accuracy < 30f && dist < 500f) tripMeters += dist
+                if (l.accuracy < 30f && dist < 500f) { tripMeters += dist; tellerMeters += dist }
                 if (dt in 1..5000) movingMs += dt
             }
             lastMoveAt = now
@@ -137,11 +143,13 @@ object Ritten {
 
     fun add(ctx: Context, start: Long, meters: Double, ms: Long) {
         if (meters < 500) return
-        val price = sp(ctx).getFloat("brandstofprijs", 0f).toDouble().takeIf { it > 0 }
+        val beurten = Tanken.alle(ctx)
+        val price = Tanken.prijs(beurten) ?: sp(ctx).getFloat("brandstofprijs", 0f).toDouble().takeIf { it > 0 }
+        val per100 = TankLogica.per100(beurten) ?: LITERS_PER_100KM
         val km = meters / 1000.0
         val o = org.json.JSONObject().put("t", if (start > 0) start else System.currentTimeMillis())
             .put("km", km).put("min", (ms / 60000L).toInt())
-        price?.let { o.put("eur", km * LITERS_PER_100KM / 100.0 * it) }
+        price?.let { o.put("eur", km * per100 / 100.0 * it) }
         val arr = runCatching { org.json.JSONArray(sp(ctx).getString("ritten", "[]")) }.getOrElse { org.json.JSONArray() }
         arr.put(o)
         val keep = org.json.JSONArray(); val from = maxOf(0, arr.length() - 300)

@@ -46,6 +46,8 @@ fun AutoScreen(
     outsideTemp: Int?,
     doorOpen: Boolean = false,
     lightsOn: Boolean = false,
+    per100: Double? = null,
+    onVerbruik: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     Column(
@@ -73,7 +75,7 @@ fun AutoScreen(
             Value("Buiten", outsideTemp?.let { "$it°" } ?: "–", Modifier.weight(1f))
             Value("Motor", "–", Modifier.weight(1f))
             Value("Accu", "–", Modifier.weight(1f))
-            Value("Verbruik", "–", Modifier.weight(1f))
+            Value("Verbruik", per100?.let { eenOp(it) } ?: "–", Modifier.weight(1.4f).clip(RoundedCornerShape(d(14))).clickable(onClick = onVerbruik))
         }
     }
 }
@@ -95,7 +97,7 @@ fun BackButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun Value(label: String, value: String, modifier: Modifier) {
+internal fun Value(label: String, value: String, modifier: Modifier) {
     val shape = RoundedCornerShape(d(14))
     Column(
         modifier
