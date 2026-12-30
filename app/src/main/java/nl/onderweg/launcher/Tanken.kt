@@ -43,7 +43,7 @@ object Tanken {
         sp(ctx).edit().putString("tankbeurten", a.toString()).apply()
     }
 
-    /** Literprijs van je laatste bon; na twee maanden is de landelijke prijs beter. */
+    /** Literprijs van je laatste tankbeurt; na twee maanden is de landelijke prijs beter. */
     fun prijs(l: List<Beurt>): Double? =
         l.maxByOrNull { it.t }?.takeIf { System.currentTimeMillis() - it.t < 60L * 24 * 60 * 60 * 1000 }?.prijs?.takeIf { it > 0 }
 }

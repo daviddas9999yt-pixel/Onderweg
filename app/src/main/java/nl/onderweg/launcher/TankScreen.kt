@@ -88,7 +88,7 @@ fun TankScreen(beurten: List<Beurt>, teller: () -> Long, onWijzig: (List<Beurt>)
         }
         if (per100 == null) {
             Text(
-                if (beurten.none { it.vol }) "Tank helemaal vol en voeg de bon toe. Vanaf de tweede volle tank zie je hier je echte verbruik."
+                if (beurten.none { it.vol }) "Tank helemaal vol en voeg je tankbeurt toe. Vanaf de tweede volle tank zie je hier je echte verbruik."
                 else "Na je volgende volle tank zie je hier je echte verbruik.",
                 color = C.Muted, fontSize = t(17), lineHeight = t(24),
             )
@@ -183,9 +183,9 @@ private fun BeurtForm(
                                 b.liters?.let { liters = kaal(it) }
                                 b.eur?.let { bedrag = kaal(it) }
                                 status = when {
-                                    b.liters != null && b.eur != null -> "Bon gelezen. Klopt het?"
-                                    b.liters == null && b.eur == null -> "Bon niet leesbaar"
-                                    else -> "Bon deels gelezen, vul aan"
+                                    b.liters != null && b.eur != null -> "Pomp gelezen. Klopt het?"
+                                    b.liters == null && b.eur == null -> "Pomp niet leesbaar"
+                                    else -> "Pomp deels gelezen, vul aan"
                                 }
                             }
                             when {
@@ -246,7 +246,7 @@ private fun BeurtForm(
                     a != null -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(d(12))) {
                         val qr = remember(a) { qrCode(a).asImageBitmap() }
                         Image(qr, contentDescription = "QR-code voor je telefoon", modifier = Modifier.size(d(250)).clip(RoundedCornerShape(d(14))))
-                        Text("Scan met je telefoon en maak een foto van de bon. Zelf invullen kan ook: tik op een veld.",
+                        Text("Scan met je telefoon en maak een foto van de pomp en je kilometerstand. Zelf invullen kan ook: tik op een veld.",
                             color = C.Muted, fontSize = t(16), lineHeight = t(22))
                     }
                     else -> Text("De radio zit nog niet op de hotspot van je telefoon. Zodra dat zo is, komt hier een QR-code. Zelf invullen kan ook: tik op een veld.",

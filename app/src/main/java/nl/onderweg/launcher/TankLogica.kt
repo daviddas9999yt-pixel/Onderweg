@@ -101,7 +101,41 @@ object FotoLezer {
 
         val liters = (metLiter.find(s) ?: naLiter.find(s))?.let { num(it.groupValues[1]) }?.takeIf { it in 2.0..120.0 }
         val eur = naTotaal.find(s)?.let { num(it.groupValues[1]) }?.takeIf { it in 3.0..350.0 }
-        return Bon(liters, eur)
+        if (liters != null && eur != null) return Bon(liters, eur)
+        return pomp(s) ?: Bon(liters, eur)
+    }
+
+    private val cijfers = Regex("""(?<![\d.,:])(\d{1,3}[.,]\d{2,3}|\d{3,5})(?![\d:]|[.,]\d)""")
+
+    /**
+     * Pompdisplay: geen labels, en de komma valt op foto's vaak weg (8704 / 4512 / 1929).
+     * Eerst met de literprijs als controle. Zonder leesbare literprijs: twee getallen, waarvan het bedrag altijd het grootste is.
+     */
+    private fun pomp(s: String): Bon? {
+        class G(val twee: Double?, val prijs: Double?)
+        val g = cijfers.findAll(s).map { m ->
+            val r = m.value
+            val i = r.indexOfFirst { it == ',' || it == '.' }
+            val n = r.filter(Char::isDigit).toInt()
+            when {
+                i < 0 -> G(n / 100.0, if (r.length == 4) n / 1000.0 else null)
+                r.length - i == 3 -> G(num(r), null)
+                else -> G(null, num(r))
+            }
+        }.toList()
+        var best: Bon? = null
+        var bestFout = Double.MAX_VALUE
+        for (p in g) { val pv = p.prijs?.takeIf { it in 1.2..3.2 } ?: continue
+            for (l in g) { val lv = l.twee?.takeIf { l !== p && it in 2.0..120.0 } ?: continue
+                for (e in g) { val ev = e.twee?.takeIf { e !== p && e !== l && it in 3.0..350.0 } ?: continue
+                    val fout = abs(lv * pv - ev)
+                    if (fout <= 0.02 + lv * 0.0006 && fout < bestFout) { bestFout = fout; best = Bon(lv, ev) }
+                }
+            }
+        }
+        best?.let { return it }
+        val twee = g.mapNotNull { it.twee }.filter { it in 2.0..350.0 }.sorted()
+        return if (twee.size == 2 && twee[1] / twee[0] in 1.4..2.8) Bon(twee[0], twee[1]) else null
     }
 
     private val heel = Regex("""(?<![\d.,:])(\d{1,3}[ .]\d{3}|\d{4,6})(?![\d:]|[.,]\d)""")

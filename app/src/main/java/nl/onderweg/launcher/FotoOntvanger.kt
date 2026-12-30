@@ -14,7 +14,7 @@ import kotlin.concurrent.thread
  * - Elke keer een nieuwe geheime code in het adres (die staat in de QR-code).
  * - De eerste telefoon die de pagina opent, is de enige die daarna nog mag sturen.
  * - Foto's blijven in het geheugen en worden nergens opgeslagen.
- * [opFoto] krijgt "bon" of "km" en de foto, en geeft de tekst terug die op de telefoon verschijnt.
+ * [opFoto] krijgt "pomp" of "km" en de foto, en geeft de tekst terug die op de telefoon verschijnt.
  */
 class FotoOntvanger(private val ip: InetAddress, private val opFoto: (String, ByteArray) -> String) {
 
@@ -64,7 +64,7 @@ class FotoOntvanger(private val ip: InetAddress, private val opFoto: (String, By
 
         when {
             eerste[0] == "GET" && pad == "/$code" -> stuur(s, 200, PAGINA, "text/html")
-            eerste[0] == "POST" && (pad == "/$code/bon" || pad == "/$code/km") -> {
+            eerste[0] == "POST" && (pad == "/$code/pomp" || pad == "/$code/km") -> {
                 if (lengte !in 1..MAX_BYTES) return stuur(s, 413, "Deze foto is te groot")
                 val foto = ByteArray(lengte)
                 var n = 0
@@ -123,10 +123,10 @@ label{display:block;text-align:center;border-radius:12px;padding:15px;border:1px
 label.v{background:#e0a86e;color:#0a1220;font-weight:600}label:focus-within{outline:3px solid #efe3cc;outline-offset:2px}
 input{position:absolute;opacity:0;width:1px;height:1px}output{display:block;margin-top:12px}output:empty{display:none}
 </style></head><body><main><h1>Tankbeurt</h1>
-<section><h2>Bon of pomp</h2><p>Liters, literprijs en bedrag goed in beeld</p>
-<label class="v">Maak foto<input type="file" accept="image/*" capture="environment" data-k="bon"></label>
-<label>Kies uit galerij<input type="file" accept="image/*" data-k="bon"></label><output aria-live="polite"></output></section>
-<section><h2>Kilometerstand</h2><p>Mag je overslaan</p>
+<section><h2>1. Pomp</h2><p>Recht ervoor, met bedrag, liters en literprijs in beeld</p>
+<label class="v">Maak foto<input type="file" accept="image/*" capture="environment" data-k="pomp"></label>
+<label>Kies uit galerij<input type="file" accept="image/*" data-k="pomp"></label><output aria-live="polite"></output></section>
+<section><h2>2. Kilometerstand</h2><p>Dichtbij, met de totaalstand in beeld en niet de dagteller</p>
 <label class="v">Maak foto<input type="file" accept="image/*" capture="environment" data-k="km"></label>
 <label>Kies uit galerij<input type="file" accept="image/*" data-k="km"></label><output aria-live="polite"></output></section>
 </main><script>

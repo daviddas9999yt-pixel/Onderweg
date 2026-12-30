@@ -2,8 +2,8 @@
 
 ## Nieuw in de volgende versie
 - Tankbeurten: Verbruik (op het startscherm en op de Auto-pagina) opent je eigen overzicht in plaats van Fuelio.
-- Scan de QR-code met je telefoon en maak een foto van de bon; de radio leest liters en bedrag. Zelf invullen kan ook.
-- Echt verbruik van volle tank tot volle tank; ritkosten rekenen met jouw verbruik en de prijs op je bon.
+- Scan de QR-code met je telefoon en maak een foto van de pomp en van je kilometerstand; de radio leest de getallen. Zelf invullen kan ook.
+- Echt verbruik van volle tank tot volle tank; ritkosten rekenen met jouw verbruik en de prijs die je echt betaalde.
 
 ## Nieuw in versie 5.7
 - Elke week vanzelf een nieuw geschilderd landschap en een nieuwe verrassing (via Gemini, uit GitHub).
