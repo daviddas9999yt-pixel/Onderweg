@@ -1,5 +1,11 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.1
+- Kerkuil en arend: het lijf blijft stil, alleen de vleugels bewegen.
+- De maan staat schuin, zoals echt.
+- Rit niet meer op het hoofdscherm (wel bij de auto).
+- Knoppen alleen met grotere iconen.
+
 ## Nieuw in versie 6.0
 - Je oude tankbeurten uit Fuelio staan erin, dus je echte verbruik is meteen zichtbaar.
 
