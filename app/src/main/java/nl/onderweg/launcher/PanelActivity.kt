@@ -394,7 +394,11 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         json = horizonJson,
         visible = shown && screen == Screen.Panel,
         onTap = ::horizonTap,
-        onLongTap = { id -> Slot.entries.firstOrNull { it.key == id }?.let { screen = Screen.Apps(pickFor = it) } },
+        onLongTap = { id ->
+            // YouTube lang indrukken: YouTube naast Onderweg, zonder Waze
+            if (id == "youtube" && prefs.get(Slot.YOUTUBE) == null) { if (!Launch.youtubeNaastOnderweg(ctx)) Launch.toast(ctx, "Geen browser gevonden") }
+            else Slot.entries.firstOrNull { it.key == id }?.let { screen = Screen.Apps(pickFor = it) }
+        },
     )
     if (!horizon || screen != Screen.Panel) Scaled {
         when (val s = screen) {

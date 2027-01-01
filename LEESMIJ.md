@@ -1,5 +1,8 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.4
+- YouTube lang indrukken: YouTube naast Onderweg, zonder Waze (eerst een tweetal "Onderweg + Firefox" uit Split Screen, als dat er is).
+
 ## Nieuw in versie 6.3
 - Draaiknop testen luistert nu ook naar interne berichten van de radio (namen worden gezocht in de CAN-app en andere radio-apps).
 

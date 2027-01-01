@@ -71,6 +71,16 @@ object Launch {
         }
     }
 
+    /** YouTube (Firefox) naast Onderweg, zonder Waze: Onderweg staat voor, dus "ernaast openen" zet Firefox naast het paneel. */
+    fun youtubeNaastOnderweg(ctx: Context): Boolean {
+        // Eerst een tweetal uit Split Screen met Onderweg en Firefox (zonder Waze), als je dat gemaakt hebt
+        findSplitApp(ctx)?.let { if (startPair(ctx, it, "Onderweg", "Firefox")) return true }
+        if (app(ctx, Pkg.FIREFOX, adjacent = true)) return true
+        val i = Intent(Intent.ACTION_VIEW, Uri.parse("https://m.youtube.com"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT)
+        return try { ctx.startActivity(i); true } catch (_: Exception) { false }
+    }
+
     /** Microfoonknop: opent Gemini. Staat Gemini er niet op, dan de gewone spraakassistent. */
     /** Radio NL naast Waze: via het tweetal "Waze + Radio NL" uit Split Screen, anders naast Onderweg, anders heel scherm. */
     fun radio(ctx: Context): Boolean {
@@ -145,6 +155,22 @@ object Launch {
             Diag.note(ctx, "Snelkoppeling mislukt: ${e.javaClass.simpleName} ${e.message?.take(120) ?: ""}")
             false
         }
+    }
+
+    /** Start een tweetal uit Split Screen waarvan de naam beide woorden bevat en geen Waze. */
+    fun startPair(ctx: Context, splitPkg: String, a: String, b: String): Boolean {
+        val la = ctx.getSystemService(android.content.pm.LauncherApps::class.java) ?: return false
+        return try {
+            if (!la.hasShortcutHostPermission()) return false
+            val q = android.content.pm.LauncherApps.ShortcutQuery().setPackage(splitPkg).setQueryFlags(
+                android.content.pm.LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC or
+                    android.content.pm.LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or
+                    android.content.pm.LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED)
+            fun lbl(s: android.content.pm.ShortcutInfo) = (s.shortLabel?.toString() ?: "") + " " + (s.longLabel?.toString() ?: "")
+            val pick = la.getShortcuts(q, android.os.Process.myUserHandle())?.filter { it.isEnabled }
+                ?.firstOrNull { val l = lbl(it); l.contains(a, true) && l.contains(b, true) && !l.contains("Waze", true) } ?: return false
+            la.startShortcut(pick, null, null); Diag.note(ctx, "Tweetal gestart: ${pick.shortLabel}"); true
+        } catch (e: Exception) { false }
     }
 
     /** Alle snelkoppelingen van een app, voor de diagnosepagina. */
