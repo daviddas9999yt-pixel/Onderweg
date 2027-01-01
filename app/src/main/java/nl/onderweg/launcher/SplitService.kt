@@ -1,6 +1,7 @@
 package nl.onderweg.launcher
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -15,11 +16,26 @@ import android.view.accessibility.AccessibilityEvent
  */
 class SplitService : AccessibilityService() {
 
-    override fun onServiceConnected() { instance = this }
+    override fun onServiceConnected() { instance = this; if (KnopTest.actief) knoppenVolgen(true) }
     override fun onUnbind(intent: Intent?): Boolean { instance = null; return super.onUnbind(intent) }
     override fun onDestroy() { instance = null; super.onDestroy() }
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
+
+    /** Alleen tijdens de draaiknop-test: toetsen meelezen, ook als een andere app vooraan staat. */
+    fun knoppenVolgen(aan: Boolean) {
+        try {
+            val info = serviceInfo ?: return
+            val vlag = AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
+            info.flags = if (aan) info.flags or vlag else info.flags and vlag.inv()
+            serviceInfo = info
+        } catch (_: Exception) {}
+    }
+
+    override fun onKeyEvent(event: android.view.KeyEvent): Boolean {
+        KnopTest.toets(event, "systeem")
+        return false // altijd gewoon doorgeven
+    }
 
     /** Waze links, [second] rechts. */
     fun splitWith(second: Intent, ctx: Context) {

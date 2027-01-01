@@ -98,6 +98,17 @@ class PanelActivity : ComponentActivity() {
         }, 700)
     }
 
+    // Draaiknop-test: alles wat bij dit scherm binnenkomt laten zien
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
+        KnopTest.toets(event, "scherm")
+        return if (KnopTest.slikIn(event.keyCode)) true else super.dispatchKeyEvent(event)
+    }
+
+    override fun dispatchGenericMotionEvent(ev: android.view.MotionEvent): Boolean {
+        KnopTest.beweging(ev)
+        return super.dispatchGenericMotionEvent(ev)
+    }
+
     override fun onDestroy() {
         trip.stop()
         super.onDestroy()
@@ -111,6 +122,7 @@ private sealed interface Screen {
     data class Apps(val pickFor: Slot?) : Screen
     data object Inspiratie : Screen
     data object Diagnose : Screen
+    data object KnopTest : Screen
     data object Instellingen : Screen
     data object Meldingen : Screen
 }
@@ -422,6 +434,8 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
                 InspirationScreen(today = symbol, onBack = { screen = Screen.Panel })
             }
 
+            Screen.KnopTest -> KnopTestScreen(onBack = { screen = Screen.Instellingen })
+
             Screen.Diagnose -> DiagnoseScreen(onBack = { screen = Screen.Instellingen })
 
             Screen.Meldingen -> {
@@ -442,6 +456,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
                 nowPart = dayPart(now, lat, lon),
                 onPick = { part, style -> settings.setLightStyle(part, style); lightStyles = settings.allStyles() },
                 onDiagnose = { screen = Screen.Diagnose },
+                onKnopTest = { screen = Screen.KnopTest },
                 version = Updater.currentVersion(ctx),
                 onCheckUpdate = ::checkNow,
                 onBack = { screen = Screen.Panel },

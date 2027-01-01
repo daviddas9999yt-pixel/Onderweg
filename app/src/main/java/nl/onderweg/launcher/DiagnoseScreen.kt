@@ -143,7 +143,7 @@ fun DiagnoseScreen(onBack: () -> Unit) {
 
 private fun matches(s: String) = KEYWORDS.any { s.lowercase().contains(it) }
 
-private fun readAll(ctx: Context): Map<String, String?> {
+internal fun readAll(ctx: Context): Map<String, String?> {
     val out = HashMap<String, String?>()
     for ((prefix, uri) in listOf("" to Settings.System.CONTENT_URI, "global/" to Settings.Global.CONTENT_URI, "secure/" to Settings.Secure.CONTENT_URI)) {
         try {

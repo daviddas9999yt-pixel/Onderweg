@@ -44,6 +44,7 @@ fun SettingsScreen(
     nowPart: DayPart,
     onPick: (DayPart, LightStyle) -> Unit,
     onDiagnose: () -> Unit,
+    onKnopTest: () -> Unit,
     version: String,
     onCheckUpdate: () -> Unit,
     onBack: () -> Unit,
@@ -85,6 +86,24 @@ fun SettingsScreen(
             Text("ZOEK", color = C.Orange, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
         }
 
+
+        // Proef met de draaiknop in de auto
+        Text("DRAAIKNOP", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .background(C.Card, RoundedCornerShape(d(14)))
+                .border(1.dp, C.Line, RoundedCornerShape(d(14)))
+                .clickable(onClick = onKnopTest)
+                .padding(horizontal = d(18), vertical = d(14)),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(d(3))) {
+                Text("Draaiknop testen", color = C.Text, fontSize = t(19), fontWeight = FontWeight.Medium)
+                Text("Kijk of de radio het doorgeeft als je aan de knop in de auto draait.", color = C.Muted, fontSize = t(14), lineHeight = t(19))
+            }
+            Text("TEST", color = C.Orange, fontSize = t(14), letterSpacing = t(1.5), fontWeight = FontWeight.SemiBold)
+        }
 
         // Wolken aan of uit
         Text("LUCHT", color = C.Orange, fontSize = t(12), letterSpacing = t(2.6), fontWeight = FontWeight.SemiBold)

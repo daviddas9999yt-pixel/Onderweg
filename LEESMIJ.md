@@ -1,5 +1,8 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.2
+- Instellingen, Draaiknop testen: laat zien welk signaal binnenkomt als je aan de knop in de auto draait (proef voor het volume).
+
 ## Nieuw in versie 6.1
 - Kerkuil en arend: het lijf blijft stil, alleen de vleugels bewegen.
 - De maan staat schuin, zoals echt.
