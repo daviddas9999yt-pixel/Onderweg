@@ -1,5 +1,8 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.3
+- Draaiknop testen luistert nu ook naar interne berichten van de radio (namen worden gezocht in de CAN-app en andere radio-apps).
+
 ## Nieuw in versie 6.2
 - Instellingen, Draaiknop testen: laat zien welk signaal binnenkomt als je aan de knop in de auto draait (proef voor het volume).
 

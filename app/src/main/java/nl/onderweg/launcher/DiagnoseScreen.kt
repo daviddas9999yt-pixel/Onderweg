@@ -49,7 +49,7 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 private val KEYWORDS = listOf("can", "car", "mcu", "simple", "xp", "vehicle", "door", "bus", "hiworld", "raise", "junsun", "fyt", "hcn")
-private const val CAN_PKG = "com.hcn.autocan"
+internal const val CAN_PKG = "com.hcn.autocan"
 private val clock = DateTimeFormatter.ofPattern("HH:mm:ss")
 
 /**
