@@ -37,6 +37,9 @@ object RadioZenders {
         lees(runCatching { bestand(ctx).readText() }.getOrNull())
     }
 
+    /** Zelfde lijst, zonder te wachten (klein bestand). */
+    fun lijst(ctx: Context): List<Zender> = lees(runCatching { bestand(ctx).readText() }.getOrNull())
+
     fun verouderd(ctx: Context) = System.currentTimeMillis() - bestand(ctx).lastModified() > DAG
 
     /** Haalt de lijst opnieuw op, populairste eerst. null als geen enkele server antwoordt. */

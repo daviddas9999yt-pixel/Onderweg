@@ -1,5 +1,9 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.6
+- Knoppen in de volgorde Waze, YouTube, Radio, Verbruik, Alle apps.
+- Radio luistert naar de knoppen in de auto: vooruit/terug springt naar de volgende of vorige zender; alle signalen verschijnen op de pagina Draaiknop testen.
+
 ## Nieuw in versie 6.5
 - Radio zit nu in Onderweg zelf: alle Nederlandse zenders met hun directe stream (via Radio Browser, gratis).
 - Publieke zenders staan apart, want die hebben minder reclame. Ingedrukt houden = favoriet.

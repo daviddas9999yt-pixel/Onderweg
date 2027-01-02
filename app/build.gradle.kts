@@ -15,8 +15,8 @@ android {
         // Bij bouwen op GitHub komt het versienummer uit "Run workflow" (bijv. 3.6)
         // Alleen de processors van autoradio's; houdt de app klein ondanks de tekstherkenning
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        versionCode = (System.getenv("VERSION_CODE") ?: "65").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "6.5"
+        versionCode = (System.getenv("VERSION_CODE") ?: "66").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "6.6"
     }
 
     // Vaste sleutel bij bouwen op GitHub, zodat elke versie dezelfde handtekening heeft

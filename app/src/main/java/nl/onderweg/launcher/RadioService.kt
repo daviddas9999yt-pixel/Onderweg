@@ -80,6 +80,22 @@ class RadioService : MediaSessionService() {
         session = MediaSession.Builder(this, player)
             .setSessionActivity(PendingIntent.getActivity(this, 0, Intent(this, PanelActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             .setCallback(object : MediaSession.Callback {
+                // Knoppen in de auto (stuur, grote knop): komen hier binnen als muziektoetsen zolang de radio speelt.
+                // Alles gaat naar de testpagina; vooruit/terug springt naar de volgende of vorige zender.
+                override fun onMediaButtonEvent(s: MediaSession, c: MediaSession.ControllerInfo, intent: Intent): Boolean {
+                    @Suppress("DEPRECATION")
+                    val e = intent.getParcelableExtra<android.view.KeyEvent>(Intent.EXTRA_KEY_EVENT) ?: return false
+                    if (e.action == android.view.KeyEvent.ACTION_DOWN)
+                        KnopTest.meld("Radio: ${android.view.KeyEvent.keyCodeToString(e.keyCode).removePrefix("KEYCODE_")}", true)
+                    val stap = when (e.keyCode) {
+                        android.view.KeyEvent.KEYCODE_MEDIA_NEXT, android.view.KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> 1
+                        android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS, android.view.KeyEvent.KEYCODE_MEDIA_REWIND -> -1
+                        else -> 0
+                    }
+                    if (stap == 0) return false
+                    if (e.action == android.view.KeyEvent.ACTION_DOWN && e.repeatCount == 0) Radio.volgende(this@RadioService, stap)
+                    return true
+                }
                 // De controller geeft het streamadres niet vanzelf door; hier komt het er weer in
                 override fun onAddMediaItems(s: MediaSession, c: MediaSession.ControllerInfo, items: MutableList<MediaItem>): ListenableFuture<MutableList<MediaItem>> =
                     Futures.immediateFuture(items.map { item ->
@@ -166,4 +182,12 @@ object Radio {
     }
 
     fun stop() { straks = null; controller?.pause() }
+
+    /** Volgende (+1) of vorige (-1) zender uit de lijst. */
+    fun volgende(ctx: Context, stap: Int) {
+        val l = RadioZenders.lijst(ctx).ifEmpty { return }
+        val i = l.indexOfFirst { it.id == zender?.id }
+        val n = if (i < 0) 0 else ((i + stap) % l.size + l.size) % l.size
+        speel(ctx, l[n])
+    }
 }
