@@ -1,0 +1,36 @@
+# Tijdelijk: controleert alleen of de code bouwt. Maakt geen release.
+name: Proefbouw radio
+on:
+  push:
+    branches: [radio]
+permissions:
+  contents: read
+jobs:
+  proef:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zenderlijst en streams
+        run: |
+          for s in de1 fi1 all; do curl -s -m 20 -A Onderweg-launcher -o $s.json -w "$s %{http_code}\n" "https://$s.api.radio-browser.info/json/stations/bycountrycodeexact/NL?hidebroken=true&order=clickcount&reverse=true&limit=500" || true; done
+          python3 - <<'P'
+          import json,urllib.request
+          for s in ('de1','fi1','all'):
+              try: d=json.load(open(s+'.json'));break
+              except Exception as e: print(s,e)
+          print(len(d),sorted(d[0]))
+          ok=0
+          for x in d[:40]:
+              u=x['url_resolved'] or x['url']
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Onderweg-launcher'}),timeout=10); r.read(2000); st=r.status; ok+=1
+              except Exception as e: st=repr(e)[:80]
+              print(st,x['hls'],x['codec'],x['name'],u[:110])
+          print('ok',ok)
+          print('publiek',[x['name'] for x in d if x['name'].lower().startswith('npo ') or 'concertzender' in x['name'].lower()])
+          P
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: "8.11.1"}
+      - run: gradle assembleDebug --no-daemon
