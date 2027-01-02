@@ -125,6 +125,7 @@ private sealed interface Screen {
     data object KnopTest : Screen
     data object Instellingen : Screen
     data object Meldingen : Screen
+    data object Radio : Screen
 }
 
 private val nl: Locale = Locale.forLanguageTag("nl-NL")
@@ -379,7 +380,7 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
             "apps" -> openTile(Slot.APPS)
             "waze" -> if (fullScreen) { if (!Launch.split(ctx)) Launch.toast(ctx, "Waze niet gevonden") }
                 else if (!Launch.app(ctx, Pkg.WAZE)) Launch.toast(ctx, "Waze niet gevonden")
-            "radio" -> if (!Launch.radio(ctx)) Launch.toast(ctx, "Radio NL niet gevonden")
+            "radio" -> screen = Screen.Radio
             "gemini" -> if (!Launch.assistant(ctx, inSplit = !fullScreen)) Launch.toast(ctx, "Geen spraakassistent gevonden")
             "clock" -> screen = Screen.Instellingen
             "weather" -> if (!Launch.rainRadar(ctx)) Launch.toast(ctx, "Buienradar niet gevonden")
@@ -397,6 +398,8 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
         onLongTap = { id ->
             // YouTube lang indrukken: YouTube naast Onderweg, zonder Waze
             if (id == "youtube" && prefs.get(Slot.YOUTUBE) == null) { if (!Launch.youtubeNaastOnderweg(ctx)) Launch.toast(ctx, "Geen browser gevonden") }
+            // Radio lang indrukken: de losse app Radio NL, zoals eerst
+            else if (id == "radio") { if (!Launch.radio(ctx)) Launch.toast(ctx, "Radio NL niet gevonden") }
             else Slot.entries.firstOrNull { it.key == id }?.let { screen = Screen.Apps(pickFor = it) }
         },
     )
@@ -439,6 +442,8 @@ private fun OnderwegApp(trip: TripTracker, fullScreen: Boolean, shown: Boolean, 
             }
 
             Screen.KnopTest -> KnopTestScreen(onBack = { screen = Screen.Instellingen })
+
+            Screen.Radio -> RadioScreen(onBack = { screen = Screen.Panel })
 
             Screen.Diagnose -> DiagnoseScreen(onBack = { screen = Screen.Instellingen })
 

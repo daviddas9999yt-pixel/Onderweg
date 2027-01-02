@@ -10,6 +10,9 @@
     <!-- Na het opstarten van de radio Onderweg zelf weer naar voren halen -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Radio laten doorspelen als een andere app het scherm heeft -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <!-- Nodig om de lijst met apps te tonen en apps te openen (Android 11+) -->
     <queries>
@@ -28,6 +31,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="Onderweg"
         android:supportsRtl="false"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.Onderweg">
 
         <receiver android:name=".BootReceiver" android:exported="true">
@@ -94,6 +98,15 @@
             <meta-data
                 android:name="android.accessibilityservice"
                 android:resource="@xml/split_service" />
+        </service>
+        <!-- Radio. (Cleartext staat hierboven aan omdat veel zenders alleen via http uitzenden.) -->
+        <service
+            android:name=".RadioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
         </service>
         <receiver android:name=".UpdateResultReceiver" android:exported="false" />
     </application>

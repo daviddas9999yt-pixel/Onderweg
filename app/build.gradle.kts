@@ -15,8 +15,8 @@ android {
         // Bij bouwen op GitHub komt het versienummer uit "Run workflow" (bijv. 3.6)
         // Alleen de processors van autoradio's; houdt de app klein ondanks de tekstherkenning
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        versionCode = (System.getenv("VERSION_CODE") ?: "64").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "6.4"
+        versionCode = (System.getenv("VERSION_CODE") ?: "65").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "6.5"
     }
 
     // Vaste sleutel bij bouwen op GitHub, zodat elke versie dezelfde handtekening heeft
@@ -62,4 +62,8 @@ dependencies {
     // Pomp en kilometerstand lezen op de radio zelf (gratis, zonder internet) en de QR-code tekenen
     implementation("com.google.mlkit:text-recognition:16.0.1")
     implementation("com.google.zxing:core:3.5.3")
+    // Radio: streams afspelen, ook op de achtergrond
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.5.1")
+    implementation("androidx.media3:media3-session:1.5.1")
 }

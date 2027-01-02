@@ -1,5 +1,11 @@
 # Onderweg – launcher voor je Junsun in de CX-5
 
+## Nieuw in versie 6.5
+- Radio zit nu in Onderweg zelf: alle Nederlandse zenders met hun directe stream (via Radio Browser, gratis).
+- Publieke zenders staan apart, want die hebben minder reclame. Ingedrukt houden = favoriet.
+- Speelt door naast of achter Waze, en verbindt zelf opnieuw als internet even weg is.
+- Radio-knop lang indrukken opent nog steeds de app Radio NL.
+
 ## Nieuw in versie 6.4
 - YouTube lang indrukken: YouTube naast Onderweg, zonder Waze (eerst een tweetal "Onderweg + Firefox" uit Split Screen, als dat er is).
 
