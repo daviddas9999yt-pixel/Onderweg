@@ -222,7 +222,7 @@ def main():
         thema = rnd.choice([t for t in lijst if t not in gebruikt] or lijst)
         print("verrassing:", thema)
         if isvogel:
-            prompt = (f"{STIJL} One image showing three animation frames of the exact same individual {thema} in flight, identical species, colors, markings and size in every frame, side by side in one horizontal row with lots of space between them, "
+            prompt = (f"{STIJL}"" Paint the creature or object in its real, rich natural colors, warmly lit by golden sunlight, clearly brighter and more colorful than the navy landscape, not blue-grey." f" One image showing three animation frames of the exact same individual {thema} in flight, identical species, colors, markings and size in every frame, side by side in one horizontal row with lots of space between them, "
                       "all exactly the same size, all facing right, exact side view: first wings fully up, second wings level and spread, third wings fully down. "
                       "Nothing else in the image.")
             frames, meta = probeer(vogel, prompt, "vogels.jpg", "16:9")
@@ -231,7 +231,7 @@ def main():
                 fn = f"vogel_{week}_{k}.webp"; fr.save(os.path.join(EXTRA, fn), "WEBP", quality=88); fs.append("extra/" + fn)
             item = {"id": "v" + week, "soort": "vogel", "thema": thema, "frames": fs, **meta}
         else:
-            prompt = (f"{STIJL} One single {thema}, seen from the side, moving to the right, small and centered with lots of empty black space around it. Nothing else in the image.")
+            prompt = (f"{STIJL}"" Paint the creature or object in its real, rich natural colors, warmly lit by golden sunlight, clearly brighter and more colorful than the navy landscape, not blue-grey." f" One single {thema}, seen from the side, moving to the right, small and centered with lots of empty black space around it. Nothing else in the image.")
             img, meta = probeer(ding, prompt, "dingen.jpg", "16:9")
             img = klein(img, 420); fn = f"ding_{week}.webp"; img.save(os.path.join(EXTRA, fn), "WEBP", quality=88)
             item = {"id": "d" + week, "soort": "ding", "thema": thema, "img": "extra/" + fn}
