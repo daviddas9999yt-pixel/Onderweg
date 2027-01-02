@@ -74,10 +74,13 @@ object RadioZenders {
         return (0 until a.length()).mapNotNull { i ->
             val o = a.getJSONObject(i)
             val naam = o.optString("name").trim().replace(Regex("\\s+"), " ")
-            val url = o.optString("url_resolved").ifBlank { o.optString("url") }
+            val url = o.optString("url_resolved").ifBlank { o.optString("url") }.replace("&amp;", "&")
             // Veel zenders staan er dubbel in; de populairste versie blijft over
-            val sleutel = naam.lowercase().replace(Regex("\\b(\\d+ ?k(bps|bit)?|aac\\+?|mp3|hd|hls)\\b"), "").filter { it.isLetterOrDigit() }
-            if (sleutel.isEmpty() || !(url.startsWith("http://") || url.startsWith("https://")) || !gezien.add(sleutel)) null
+            // ("NPO Radio 2" = "NPO 2", "Radio 538" = "538 Radio", "Qmusic" = "QMUSIC NEDERLAND")
+            val sleutel = naam.lowercase().replace(Regex("\\b(\\d+ ?k(bps|bit)?|aac|mp3|hd|hls|https?|npo|nl|nederland)\\b|radio"), "").filter { it.isLetterOrDigit() }
+                .ifEmpty { naam.lowercase().filter { it.isLetterOrDigit() } }
+            if (sleutel.isEmpty() || !(url.startsWith("http://") || url.startsWith("https://")) ||
+                !gezien.add(sleutel) || !gezien.add(url.substringAfter("://"))) null
             else Zender(o.getString("stationuuid"), naam, url, o.optInt("hls") == 1)
         }
     }
